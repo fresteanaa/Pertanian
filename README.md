@@ -1,4 +1,4 @@
-# 🌿 PehTani - Platform Penjualan Hasil Pertanian
+# PehTani - Platform Penjualan Hasil Pertanian
 
 Platform marketplace pertanian yang menghubungkan petani langsung dengan pembeli untuk menciptakan ekosistem pertanian yang lebih adil, transparan, dan terintegrasi.
 
