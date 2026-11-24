@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Mengizinkan CORS sederhana jika FE memanggil dari origin lain
   async headers() {
     return [
       {
@@ -15,6 +14,4 @@ const nextConfig = {
     ];
   },
 };
-
 export default nextConfig;
-
