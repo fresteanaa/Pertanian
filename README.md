@@ -63,51 +63,6 @@ Pertanian/
 └── README.md                        # Dokumentasi proyek
 ```
 
----
-
-## 1. Menjalankan Frontend (React.js)
-
-```bash
-cd FE
-npm install
-npm run dev
-```
-
-Akses frontend melalui:
-
-http://localhost:5173
-
-**Tips Preview Cepat:** File HTML di folder `FE/previews/` dapat dibuka langsung melalui browser tanpa menjalankan server development.
-
----
-
-## 2. Menjalankan Backend (Next.js)
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-Akses backend melalui port yang dikonfigurasi pada proyek.
-
-Jika menggunakan port 5000:
-
-http://localhost:5000
-
-### Endpoint Backend
-
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | `/api/auth/login` | Login pengguna |
-| POST | `/api/auth/register` | Registrasi pengguna |
-| POST | `/api/auth/verify-otp` | Verifikasi OTP |
-| GET, POST | `/api/products` | Pengelolaan produk |
-| GET | `/api/content/privacy-policy` | Kebijakan privasi |
-| GET | `/api/content/terms-conditions` | Syarat dan ketentuan |
-
----
-
 ## Referensi Desain
 
 Desain UI mengacu pada mockup Figma **Pemasaran Pertanian - Ramayuda Mahardika**.
