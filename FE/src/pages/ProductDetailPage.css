@@ -1,0 +1,505 @@
+/* ==========================================================================
+   PehTani — Product Detail Page (/produk/:id)
+   ========================================================================== */
+
+.product-detail-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #1e293b;
+}
+
+.product-detail-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-detail-page .container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.detail-main-area {
+  flex: 1;
+  padding: 28px 0 64px 0;
+}
+
+.detail-container {
+  max-width: 980px !important;
+}
+
+/* ─── Back Button ─── */
+.detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.detail-back-btn:hover {
+  color: #008468;
+}
+
+.detail-back-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.detail-back-btn:hover .detail-back-circle {
+  border-color: #008468;
+  color: #008468;
+}
+
+/* ─── 2-Column Main Layout ─── */
+.detail-grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: flex-start;
+  margin-bottom: 56px;
+}
+
+.detail-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-category {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #008468;
+  margin-bottom: 4px;
+}
+
+.detail-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.4px;
+}
+
+.detail-sold-line {
+  font-size: 12.5px;
+  color: #475569;
+  margin-bottom: 22px;
+}
+
+.detail-sold-line strong {
+  color: #008468;
+  font-weight: 700;
+}
+
+.detail-price-big {
+  font-size: 24px;
+  font-weight: 800;
+  color: #008468;
+  margin-bottom: 2px;
+}
+
+.detail-location-line {
+  font-size: 11.5px;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.detail-summary-text {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 28px 0;
+}
+
+/* ─── Quantity Stepper & Subtotal ─── */
+.detail-purchase-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.detail-qty-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 36px;
+}
+
+.detail-qty-box button {
+  width: 34px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #008468;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-qty-box button:hover {
+  background-color: #f0fdf4;
+}
+
+.detail-qty-val {
+  min-width: 34px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.detail-qty-unit {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.detail-subtotal {
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.detail-subtotal strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #008468;
+}
+
+.btn-detail-buy {
+  width: 100%;
+  height: 40px;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-detail-buy:hover {
+  background-color: #006f57;
+  transform: translateY(-1px);
+}
+
+/* ─── Ulasan Section ─── */
+.detail-reviews-section {
+  margin-top: 38px;
+}
+
+.reviews-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.reviews-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.btn-write-review {
+  background: none;
+  border: 1px solid #008468;
+  color: #008468;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-write-review:hover {
+  background: #f0fdf4;
+}
+
+.review-form-box {
+  border: 1px solid #5fa895;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-rating-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.star-pick {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.star-pick.active {
+  color: #facc15;
+}
+
+.review-form-box textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.review-form-box textarea:focus {
+  border-color: #008468;
+}
+
+.btn-submit-review {
+  align-self: flex-end;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reviews-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+  border: 1px solid #5fa895;
+  border-radius: 6px;
+  padding: 16px 18px;
+  background: #ffffff;
+}
+
+.review-stars {
+  color: #facc15;
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.review-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0 0 10px 0;
+}
+
+.review-author {
+  font-size: 11.5px;
+  font-style: italic;
+  color: #475569;
+}
+
+.review-author span {
+  color: #008468;
+  font-weight: 600;
+}
+
+.review-empty-card {
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 18px;
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* ─── Right Column: Photo & Tabs ─── */
+.detail-right-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-hero-photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.detail-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.detail-tab-btn {
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.detail-tab-btn.active {
+  color: #008468;
+  border-bottom-color: #008468;
+}
+
+.detail-paragraphs p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 14px 0;
+}
+
+.info-penting-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* ─── Rekomendasi / Produk Terkait ─── */
+.related-products-section {
+  margin-top: 24px;
+}
+
+.badge-rekomendasi {
+  display: inline-block;
+  background-color: #e86343;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.related-heading {
+  font-size: 24px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0 0 28px 0;
+  letter-spacing: -0.3px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 20px;
+}
+
+.related-footer-link {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.related-footer-link a {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #008468;
+}
+
+.related-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.checkout-select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  outline: none;
+}
+
+.checkout-select:focus {
+  border-color: #008468;
+}
+
+@media (max-width: 900px) {
+  .detail-grid-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
