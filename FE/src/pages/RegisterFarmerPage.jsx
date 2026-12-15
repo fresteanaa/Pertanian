@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { authApi } from '../services/api';
 import './RegisterFarmerPage.css';
 
 export default function RegisterFarmerPage() {
@@ -10,6 +11,7 @@ export default function RegisterFarmerPage() {
     provinsiUsaha: '',
     noHp: '',
   });
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -17,28 +19,32 @@ export default function RegisterFarmerPage() {
     if (error) setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.namaPengguna.trim() || !form.noHp.trim()) {
       setError('Nama Pengguna dan No HP wajib diisi.');
       return;
     }
 
-    // Simpan informasi registrasi sementara ke sessionStorage untuk OTP
-    sessionStorage.setItem('pending_registration', JSON.stringify({
-      role: 'petani',
-      ...form,
-    }));
+    setLoading(true);
+    try {
+      const payload = { role: 'petani', ...form };
+      await authApi.register(payload);
 
-    // Navigasi ke verifikasi OTP
-    navigate('/verifikasi-otp', {
-      state: {
-        role: 'petani',
-        namaPengguna: form.namaPengguna,
-        noHp: `+62${form.noHp}`,
-        email: 'ra********@gmail.com',
-      },
-    });
+      sessionStorage.setItem('pending_registration', JSON.stringify(payload));
+
+      navigate('/verifikasi-otp', {
+        state: {
+          role: 'petani',
+          namaPengguna: form.namaPengguna,
+          noHp: `+62${form.noHp}`,
+        },
+      });
+    } catch (err) {
+      setError(err.message || 'Gagal memproses pendaftaran.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -146,8 +152,8 @@ export default function RegisterFarmerPage() {
               <Link to="/daftar" className="farmer-back-link">
                 &larr; Ganti Role
               </Link>
-              <button type="submit" className="btn-farmer-submit">
-                Lanjutkan Mendaftar &rarr;
+              <button type="submit" className="btn-farmer-submit" disabled={loading}>
+                {loading ? 'Memproses...' : 'Lanjutkan Mendaftar →'}
               </button>
             </div>
           </form>
@@ -157,10 +163,10 @@ export default function RegisterFarmerPage() {
       {/* ─── Footer ─── */}
       <footer className="farmer-footer">
         <div className="farmer-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
-            <a href="#kebijakan">Kebijakan Privasi</a>
-            <a href="#syarat">Syarat dan Ketentuan</a>
+            <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
             <Link to="/bantuan">Bantuan &amp; Kontak</Link>
           </div>
         </div>
