@@ -1,0 +1,454 @@
+/* ==========================================================================
+   PehTani — Checkout / Pemesanan Page (/pemesanan)
+   ========================================================================== */
+
+.checkout-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #1e293b;
+}
+
+/* ─── Top Minimal Header ─── */
+.checkout-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #94a3b8;
+  height: 68px;
+  display: flex;
+  align-items: center;
+}
+
+.checkout-header-inner {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkout-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.checkout-logo .logo-peh {
+  color: #1e3a2e;
+}
+
+.checkout-logo .logo-tani {
+  color: #008468;
+  font-style: italic;
+}
+
+.checkout-profile-wrap {
+  position: relative;
+}
+
+.checkout-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.checkout-profile-chip:hover {
+  background-color: #f8fafc;
+}
+
+.checkout-username {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.checkout-avatar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #008468;
+}
+
+.checkout-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 180px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+  z-index: 40;
+}
+
+.checkout-profile-dropdown button {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.checkout-profile-dropdown button:hover {
+  background-color: #f8fafc;
+  color: #008468;
+}
+
+.checkout-profile-dropdown button.text-danger {
+  color: #dc2626;
+}
+
+/* ─── Split 2-Column Grid ─── */
+.checkout-split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.checkout-left-pane {
+  background-color: #ffffff;
+  padding: 36px 40px 56px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.checkout-right-pane {
+  background-color: #f3f4f3;
+  border-left: 1px solid #94a3b8;
+  padding: 68px 40px 56px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.checkout-pane-inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.checkout-summary-inner {
+  padding-left: 24px;
+}
+
+/* ─── Back Button ─── */
+.checkout-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.checkout-back-btn:hover {
+  color: #008468;
+}
+
+.checkout-back-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.checkout-back-btn:hover .checkout-back-circle {
+  border-color: #008468;
+  color: #008468;
+}
+
+/* ─── Form Sections ─── */
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.checkout-error-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.checkout-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-section-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 2px 0;
+}
+
+.checkout-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 13.5px;
+  color: #1e293b;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.checkout-input::placeholder {
+  color: #475569;
+}
+
+.checkout-input:focus {
+  border-color: #008468;
+  box-shadow: 0 0 0 2px rgba(0, 132, 104, 0.12);
+}
+
+.checkout-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-confirm-checkout {
+  margin-top: 8px;
+  width: 100%;
+  height: 42px;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-confirm-checkout:hover {
+  background-color: #006f57;
+  transform: translateY(-1px);
+}
+
+/* ─── Right Column: Daftar Pemesanan & Rincian Pembayaran ─── */
+.summary-kicker {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #008468;
+  margin-bottom: 16px;
+}
+
+.summary-product-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 42px;
+}
+
+.summary-product-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.summary-product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-product-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.summary-product-unit-price {
+  font-size: 12.5px;
+  color: #334155;
+}
+
+.summary-product-qty {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.payment-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.payment-total-row {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #008468;
+}
+
+/* ─── Success Modal ─── */
+.checkout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.checkout-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.checkout-success-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  color: #008468;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #a7f3d0;
+}
+
+.checkout-modal-box h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #111827;
+}
+
+.checkout-order-code {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.checkout-success-detail {
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.checkout-success-detail .text-green {
+  color: #008468;
+  font-weight: 800;
+}
+
+.checkout-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-modal-primary {
+  flex: 1;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-modal-secondary {
+  flex: 1;
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@media (max-width: 900px) {
+  .checkout-split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-left-pane,
+  .checkout-right-pane {
+    justify-content: center;
+    padding: 28px 20px;
+  }
+
+  .checkout-right-pane {
+    border-left: none;
+    border-top: 1px solid #94a3b8;
+  }
+
+  .checkout-summary-inner {
+    padding-left: 0;
+  }
+}
