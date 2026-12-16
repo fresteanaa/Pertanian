@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import './RegisterRolePage.css';
 
 export default function RegisterRolePage() {
@@ -128,7 +128,7 @@ export default function RegisterRolePage() {
 
           <div className="role-footer-help">
             <span>Sudah memiliki akun? </span>
-            <a href="/masuk" className="link-login">Masuk Disini</a>
+            <Link to="/masuk" className="link-login">Masuk Disini</Link>
           </div>
         </div>
       </main>
@@ -136,11 +136,11 @@ export default function RegisterRolePage() {
       {/* ─── Footer ─── */}
       <footer className="role-footer">
         <div className="container role-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
-            <a href="#kebijakan">Kebijakan Privasi</a>
-            <a href="#syarat">Syarat dan Ketentuan</a>
-            <a href="/bantuan">Bantuan &amp; Kontak</a>
+            <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
+            <Link to="/bantuan">Bantuan &amp; Kontak</Link>
           </div>
         </div>
       </footer>

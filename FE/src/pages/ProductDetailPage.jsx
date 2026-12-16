@@ -6,6 +6,7 @@ import {
   getRelatedProducts,
   parsePriceNumber,
 } from '../data/productsData';
+import './BuyerDashboardPage.css';
 import './ProductDetailPage.css';
 
 const DEFAULT_ORDERS = [
@@ -37,10 +38,6 @@ export default function ProductDetailPage() {
   // Header & Modals
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showOrdersModal, setShowOrdersModal] = useState(false);
-  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
-  const [orderAddress, setOrderAddress] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('Transfer Bank');
-  const [checkoutSuccess, setCheckoutSuccess] = useState('');
 
   // Reviews per product (gabungan default + ulasan user di localStorage)
   const [customReviewsMap, setCustomReviewsMap] = useState(() => {
@@ -68,8 +65,6 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setQty(1);
     setActiveTab('detail');
-    setCheckoutSuccess('');
-    setShowCheckoutModal(false);
     setShowReviewForm(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
@@ -82,7 +77,7 @@ export default function ProductDetailPage() {
       return null;
     }
   }, []);
-  const userName = savedUser?.name || 'ramayuda';
+  const userName = savedUser?.name || 'anindi';
 
   const unitPrice = parsePriceNumber(product.price);
   const subtotal = unitPrice * qty;
@@ -117,27 +112,15 @@ export default function ProductDetailPage() {
   };
 
   const handleOpenCheckout = () => {
-    setCheckoutSuccess('');
-    setShowCheckoutModal(true);
-  };
-
-  const handleConfirmOrder = (e) => {
-    e.preventDefault();
-    const newOrder = {
-      id: `ORD-${Date.now().toString().slice(-4)}`,
-      productName: product.name,
-      quantityKg: qty,
-      totalPrice: `Rp${subtotal.toLocaleString('id-ID')}`,
-      status: 'Menunggu Konfirmasi',
-      address: orderAddress.trim() || 'Alamat Pengiriman Utama',
-      paymentMethod,
-      img: product.img,
-    };
-
-    const updated = [newOrder, ...buyerOrders];
-    setBuyerOrders(updated);
-    localStorage.setItem('pehtani_buyer_orders', JSON.stringify(updated));
-    setCheckoutSuccess(`Pesanan ${product.name} (${qty} Kg) berhasil dibuat via ${paymentMethod}!`);
+    try {
+      sessionStorage.setItem(
+        'pehtani_pending_checkout',
+        JSON.stringify({ product, qty })
+      );
+    } catch {
+      // ignore storage errors
+    }
+    navigate('/pemesanan', { state: { product, qty } });
   };
 
   const handleAddReview = (e) => {
@@ -608,7 +591,7 @@ export default function ProductDetailPage() {
       {/* ─── Footer ─── */}
       <footer className="buyer-footer">
         <div className="container buyer-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
             <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
             <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>

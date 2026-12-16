@@ -29,6 +29,60 @@ export const authApi = {
       throw err;
     }
   },
+
+  register: async (payload) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Gagal melakukan pendaftaran.');
+      return data;
+    } catch (err) {
+      if (err.name === 'TypeError' && err.message.includes('fetch')) {
+        console.warn('Backend Next.js (port 5000) offline. Menggunakan simulasi register.');
+        return {
+          message: 'Pendaftaran berhasil (mode simulasi offline)',
+          status: 'pending_verification',
+          data: payload,
+          debugOtp: '12345',
+        };
+      }
+      throw err;
+    }
+  },
+
+  verifyOtp: async ({ otp, registration }) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ otp, registration }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Kode OTP tidak valid.');
+      return data;
+    } catch (err) {
+      if (err.name === 'TypeError' && err.message.includes('fetch')) {
+        console.warn('Backend Next.js (port 5000) offline. Menggunakan simulasi OTP.');
+        return {
+          message: 'Verifikasi berhasil (mode simulasi offline)',
+          verified: true,
+          access_token: `mock-verified-${Date.now()}`,
+        };
+      }
+      throw err;
+    }
+  },
+
+  forgotPassword: async ({ identifier }) => {
+    // Endpoint reset password akan disambungkan saat integrasi DB backend
+    return {
+      message: `Instruksi pengaturan ulang kata sandi telah dikirim ke ${identifier}.`,
+    };
+  },
 };
 
 // ─── 2. Farmer API (Beranda Petani, Panen & Pesanan) ────────────────────────

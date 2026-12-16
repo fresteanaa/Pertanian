@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
       {/* ─── Footer ─── */}
       <footer className="legal-footer">
         <div className="container legal-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
             <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
             <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
