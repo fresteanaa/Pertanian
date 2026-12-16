@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import './HelpContactPage.css';
 
 export default function HelpContactPage() {
@@ -16,19 +17,19 @@ export default function HelpContactPage() {
       id: 'l1',
       question: 'Bagaimana cara mendaftar?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Klik tombol Daftar pada halaman utama, pilih peran sebagai Petani atau Pembeli, lalu isi data diri dan nomor HP aktif untuk verifikasi OTP 5 digit.',
     },
     {
       id: 'l2',
       question: 'Cara melakukan pemesanan?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Masuk sebagai Pembeli, cari atau pilih komoditas segar di halaman Pasar, klik produk untuk menentukan jumlah (Kg) dan alamat pengiriman, lalu klik Pesan Sekarang.',
     },
     {
       id: 'l3',
       question: 'Bagaimana metode pembayaran?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Pembayaran dapat dilakukan melalui transfer bank, dompet digital (QRIS/e-wallet), atau bayar di tempat (COD) sesuai kesepakatan dengan petani mitra.',
     },
   ];
 
@@ -36,21 +37,21 @@ export default function HelpContactPage() {
   const rightFaq = [
     {
       id: 'r1',
-      question: 'Bagaimana cara mendaftar?',
+      question: 'Bagaimana petani menambahkan hasil panen?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Masuk ke Beranda Petani, klik tombol Tambah Hasil Panen, lalu lengkapi nama komoditas, kategori, harga per Kg, pasokan stok, dan lokasi kebun.',
     },
     {
       id: 'r2',
-      question: 'Cara melakukan pemesanan?',
+      question: 'Bagaimana cara konfirmasi pesanan masuk?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Pada Beranda Petani, buka menu Konfirmasi Pemesanan untuk melihat daftar pesanan pembeli terbaru dan klik Konfirmasi Pesanan.',
     },
     {
       id: 'r3',
-      question: 'Bagaimana metode pembayaran?',
+      question: 'Bagaimana jika ada kendala pengiriman atau produk?',
       answer:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+        'Anda dapat melaporkan kendala langsung melalui email support@pehtani.com atau telepon 0800-123-456 dengan menyertakan nomor pesanan Anda.',
     },
   ];
 
@@ -58,10 +59,10 @@ export default function HelpContactPage() {
     <div className="help-page">
       {/* ─── Top Brand Header ─── */}
       <header className="help-top-bar">
-        <a href="/" className="help-brand-logo">
+        <Link to="/" className="help-brand-logo">
           <span className="logo-peh">peh</span>
           <span className="logo-tani">tani</span>
-        </a>
+        </Link>
       </header>
 
       {/* ─── Secondary Nav / Action Bar ─── */}
@@ -81,10 +82,10 @@ export default function HelpContactPage() {
 
           {/* Subnav links */}
           <nav className="help-subnav-links">
-            <a href="/tentang" className="subnav-item">Tentang</a>
-            <a href="/bantuan" className="subnav-item active">Bantuan &amp; Kontak</a>
-            <a href="/kebijakan-privasi" className="subnav-item">Kebijakan Privasi</a>
-            <a href="/syarat-ketentuan" className="subnav-item">Syarat dan Ketentuan</a>
+            <Link to="/tentang" className="subnav-item">Tentang</Link>
+            <Link to="/bantuan" className="subnav-item active">Bantuan &amp; Kontak</Link>
+            <Link to="/kebijakan-privasi" className="subnav-item">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan" className="subnav-item">Syarat dan Ketentuan</Link>
           </nav>
         </div>
       </div>
@@ -151,11 +152,11 @@ export default function HelpContactPage() {
       {/* ─── Footer ─── */}
       <footer className="help-footer">
         <div className="container help-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
-            <a href="/kebijakan-privasi">Kebijakan Privasi</a>
-            <a href="/syarat-ketentuan">Syarat dan Ketentuan</a>
-            <a href="/bantuan">Bantuan &amp; Kontak</a>
+            <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
+            <Link to="/bantuan">Bantuan &amp; Kontak</Link>
           </div>
         </div>
       </footer>

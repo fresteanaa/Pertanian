@@ -20,6 +20,9 @@ import RegisterBuyerPage from './pages/RegisterBuyerPage';
 import OtpVerificationPage from './pages/OtpVerificationPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import CheckoutPage from './pages/CheckoutPage';
 
 // ─── Halaman Utama Landing Page ────────────────────────────────────────────
 function HomePage() {
@@ -44,16 +47,26 @@ export default function App() {
         {/* Halaman Landing / Beranda Publik */}
         <Route path="/" element={<HomePage />} />
 
-        {/* 🌿 Fitur Beranda Petani (Role Petani) */}
+        {/* Fitur Beranda Petani (Role Petani) */}
         <Route path="/petani" element={<FarmerDashboardPage />} />
         <Route path="/beranda-petani" element={<FarmerDashboardPage />} />
 
-        {/* 🛒 Fitur Pasar & Beranda Pembeli (Role Pembeli) */}
+        {/* Fitur Pasar & Beranda Pembeli (Role Pembeli) */}
         <Route path="/pembeli" element={<BuyerDashboardPage />} />
         <Route path="/pasar" element={<BuyerDashboardPage />} />
 
+        {/* Halaman Detail Produk */}
+        <Route path="/produk/:id" element={<ProductDetailPage />} />
+
+        {/* Halaman Pemesanan / Checkout */}
+        <Route path="/pemesanan" element={<CheckoutPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+
         {/* Halaman Login / Masuk */}
         <Route path="/masuk" element={<LoginPage />} />
+
+        {/* Halaman Lupa Kata Sandi */}
+        <Route path="/lupa-kata-sandi" element={<ForgotPasswordPage />} />
 
         {/* Halaman Pilih Role Pendaftaran */}
         <Route path="/daftar" element={<RegisterRolePage />} />

@@ -1,130 +1,84 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
+import { productsApi } from '../services/api';
+import {
+  INITIAL_PRODUCTS,
+  ARTICLES,
+  formatSoldValue,
+  normalizeCategory,
+} from '../data/productsData';
 import './BuyerDashboardPage.css';
 
-// ─── Data Produk (Sayuran & Buah-Buahan) ──────────────────────────────────────
-const INITIAL_PRODUCTS = [
-  // Sayuran
+const DEFAULT_ORDERS = [
   {
-    id: 1,
-    name: 'Tomat Merah Segar',
-    category: 'Sayuran',
-    price: 'Rp12.000',
-    unit: '/ Kg',
-    location: 'Lembang, Jawa Barat',
-    sold: 'Terjual 226 kg',
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 2,
-    name: 'Cabai Rawit Merah',
-    category: 'Sayuran',
-    price: 'Rp30.000',
-    unit: '/ Kg',
-    location: 'Klaten, Jawa Tengah',
-    sold: 'Terjual 188 kg',
-    img: 'https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 3,
-    name: 'Wortel Segar',
-    category: 'Sayuran',
-    price: 'Rp10.000',
-    unit: '/ Kg',
-    location: 'Bandung, Jawa Barat',
-    sold: 'Terjual 333 kg',
-    img: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 4,
-    name: 'Kentang Dieng',
-    category: 'Sayuran',
-    price: 'Rp15.000',
-    unit: '/ Kg',
-    location: 'Wonosobo, Jawa Tengah',
-    sold: 'Terjual 200 kg',
-    img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 5,
-    name: 'Tomat Segar',
-    category: 'Sayuran',
-    price: 'Rp12.000',
-    unit: '/ Kg',
-    location: 'Lembang, Jawa Barat',
-    sold: 'Terjual 226 kg',
-    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80',
-  },
-  // Buah-Buahan
-  {
-    id: 6,
-    name: 'Pisang Cavendish',
-    category: 'Buah',
-    price: 'Rp20.000',
-    unit: '/ Kg',
-    location: 'Lampung, Sumatera',
-    sold: 'Terjual 280 kg',
-    img: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 7,
-    name: 'Mangga Harum Manis',
-    category: 'Buah',
-    price: 'Rp30.000',
-    unit: '/ Kg',
-    location: 'Indramayu, Jawa Barat',
-    sold: 'Terjual 150 kg',
-    img: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 8,
-    name: 'Apel Malang',
-    category: 'Buah',
-    price: 'Rp25.000',
-    unit: '/ Kg',
-    location: 'Malang, Jawa Timur',
-    sold: 'Terjual 150 kg',
-    img: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 9,
-    name: 'Jeruk Medan',
-    category: 'Buah',
-    price: 'Rp20.000',
-    unit: '/ Kg',
-    location: 'Medan, Sumatera Utara',
-    sold: 'Terjual 300 kg',
-    img: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=500&q=80',
-  },
-];
-
-// ─── Data Artikel / Edukasi ──────────────────────────────────────────────────
-const ARTICLES = [
-  {
-    id: 1,
-    title: 'Panduan Memilih Buah Segar',
-    desc: 'Artikel ini memberikan panduan mudah dalam memilih buah yang matang dan segar di pasar atau supermarket, serta tips-tips buat mendapatkan yang berkualitas.',
-    img: 'https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 2,
-    title: 'Manfaat Konsumsi Organik',
-    desc: 'Temukan berbagai manfaat kesehatan dari makanan organik bagi kesehatan dan lingkungan, serta perbedaan antara produk organik dan konvensional.',
-    img: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 3,
-    title: 'Cara Memasak Sehat',
-    desc: 'Belajar teknik memasak sehat yang mempertahankan nutrisi makanan, dan tips-tips meminimalisir penggunaan minyak, garam, dan bahan tambahan yang berlebihan.',
-    img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
+    id: 'ORD-201',
+    productName: 'Tomat Merah Segar',
+    quantityKg: 2,
+    totalPrice: 'Rp24.000',
+    status: 'Dalam Pengiriman',
+    address: 'Jl. Merdeka No. 12, Bandung',
+    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=200&q=80',
   },
 ];
 
 export default function BuyerDashboardPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeSearch, setActiveSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
+  const [activeSearch, setActiveSearch] = useState(() => searchParams.get('search') || '');
+  const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get('kategori') || null);
+  const [showAllMarket, setShowAllMarket] = useState(() => location.pathname === '/pasar');
+
+  // Modals & menus
   const [showOrdersModal, setShowOrdersModal] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState(null);
+
+  // Sinkronkan state ketika URL berubah (misal dari /pasar atau /pembeli?search=...)
+  useEffect(() => {
+    const q = searchParams.get('search') || '';
+    const cat = searchParams.get('kategori') || null;
+    const openOrders = searchParams.get('orders') === 'open';
+    setSearchQuery(q);
+    setActiveSearch(q);
+    setSelectedCategory(cat);
+    setShowAllMarket(location.pathname === '/pasar' && !q && !cat);
+    if (openOrders) {
+      setShowOrdersModal(true);
+    }
+  }, [location.pathname, searchParams]);
+
+  const [buyerOrders, setBuyerOrders] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pehtani_buyer_orders');
+      return saved ? JSON.parse(saved) : DEFAULT_ORDERS;
+    } catch {
+      return DEFAULT_ORDERS;
+    }
+  });
+
+  // Muat produk dari Backend (fallback ke INITIAL_PRODUCTS bila offline)
+  useEffect(() => {
+    async function loadProducts() {
+      const apiData = await productsApi.getAll();
+      if (Array.isArray(apiData) && apiData.length > 0) {
+        const normalized = apiData.map((item) => ({
+          ...item,
+          category: normalizeCategory(item.category),
+          sold: formatSoldValue(item.sold),
+          description: item.description || `${item.name} segar langsung dari petani ${item.location}.`,
+        }));
+        // Gabungkan produk backend + produk lokal unik agar katalog tetap lengkap
+        const existingNames = new Set(normalized.map((p) => p.name.toLowerCase()));
+        const extras = INITIAL_PRODUCTS.filter((p) => !existingNames.has(p.name.toLowerCase()));
+        setProducts([...normalized, ...extras]);
+      }
+    }
+    loadProducts();
+  }, []);
 
   // Ambil nama user jika tersimpan, fallback ke 'ramayuda'
   const savedUser = useMemo(() => {
@@ -139,36 +93,83 @@ export default function BuyerDashboardPage() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    setActiveSearch(searchQuery.trim());
+    const trimmed = searchQuery.trim();
+    setActiveSearch(trimmed);
+    if (trimmed) {
+      setShowAllMarket(false);
+      setSearchParams(selectedCategory ? { search: trimmed, kategori: selectedCategory } : { search: trimmed });
+    } else {
+      setSearchParams(selectedCategory ? { kategori: selectedCategory } : {});
+    }
+  };
+
+  const handleSelectCategory = (cat) => {
+    setShowAllMarket(false);
+    const nextCat = selectedCategory === cat ? null : cat;
+    setSelectedCategory(nextCat);
+    const nextParams = {};
+    if (activeSearch) nextParams.search = activeSearch;
+    if (nextCat) nextParams.kategori = nextCat;
+    setSearchParams(nextParams);
+  };
+
+  const handleOpenMarket = (e) => {
+    e.preventDefault();
+    setActiveSearch('');
+    setSearchQuery('');
+    setSelectedCategory(null);
+    setShowAllMarket(true);
+    setSearchParams({});
   };
 
   const clearSearch = () => {
     setSearchQuery('');
     setActiveSearch('');
     setSelectedCategory(null);
+    setShowAllMarket(false);
+    if (location.pathname === '/pasar') {
+      navigate('/pembeli');
+    } else {
+      setSearchParams({});
+    }
   };
 
-  // Filter produk berdasarkan pencarian atau kategori
-  const filteredProducts = useMemo(() => {
-    if (!activeSearch && !selectedCategory) return [];
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('/masuk');
+  };
 
-    return INITIAL_PRODUCTS.filter((p) => {
-      const matchSearch = activeSearch
-        ? p.name.toLowerCase().includes(activeSearch.toLowerCase()) ||
-          p.location.toLowerCase().includes(activeSearch.toLowerCase())
+  const goToProductDetail = (product) => {
+    navigate(`/produk/${product.id}`);
+  };
+
+  // Filter produk berdasarkan kata kunci pencarian (per kata) atau kategori
+  const filteredProducts = useMemo(() => {
+    if (!activeSearch && !selectedCategory && !showAllMarket) return [];
+
+    const searchTerms = activeSearch
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    return products.filter((p) => {
+      const searchable = `${p.name} ${p.location} ${p.category}`.toLowerCase();
+      const matchSearch = searchTerms.length > 0
+        ? searchTerms.every((term) => searchable.includes(term))
         : true;
       const matchCategory = selectedCategory
-        ? p.category.toLowerCase() === selectedCategory.toLowerCase()
+        ? normalizeCategory(p.category).toLowerCase() === selectedCategory.toLowerCase()
         : true;
       return matchSearch && matchCategory;
     });
-  }, [activeSearch, selectedCategory]);
+  }, [products, activeSearch, selectedCategory, showAllMarket]);
 
-  const isSearching = Boolean(activeSearch) || Boolean(selectedCategory);
+  const isSearching = Boolean(activeSearch) || Boolean(selectedCategory) || showAllMarket;
 
   // Data sayuran & buah untuk tampilan beranda normal
-  const vegetables = INITIAL_PRODUCTS.filter((p) => p.category === 'Sayuran').slice(0, 4);
-  const fruits = INITIAL_PRODUCTS.filter((p) => p.category === 'Buah').slice(0, 4);
+  const vegetables = products.filter((p) => normalizeCategory(p.category) === 'Sayuran').slice(0, 4);
+  const fruits = products.filter((p) => normalizeCategory(p.category) === 'Buah-Buahan').slice(0, 4);
 
   return (
     <div className="buyer-dashboard">
@@ -185,7 +186,7 @@ export default function BuyerDashboardPage() {
           <form className="buyer-search-bar" onSubmit={handleSearchSubmit}>
             <input
               type="text"
-              placeholder="Tomat Segar..."
+              placeholder="Tomat Segar"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="buyer-search-input"
@@ -199,94 +200,115 @@ export default function BuyerDashboardPage() {
           </form>
 
           {/* User Profile */}
-          <div className="buyer-profile-chip">
-            <span className="buyer-username">{userName}</span>
-            <div className="buyer-avatar-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
+          <div className="buyer-profile-wrap">
+            <button
+              type="button"
+              className="buyer-profile-chip"
+              onClick={() => setShowProfileMenu((prev) => !prev)}
+            >
+              <span className="buyer-username">{userName}</span>
+              <div className="buyer-avatar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+            </button>
+
+            {showProfileMenu && (
+              <div className="profile-dropdown">
+                <div className="profile-dropdown-info">
+                  <strong>{userName}</strong>
+                  <span>Akun Pembeli</span>
+                </div>
+                <button
+                  type="button"
+                  className="profile-dropdown-item"
+                  onClick={() => {
+                    setShowProfileMenu(false);
+                    setShowOrdersModal(true);
+                  }}
+                >
+                  Pesanan Saya ({buyerOrders.length})
+                </button>
+                <button
+                  type="button"
+                  className="profile-dropdown-item text-danger"
+                  onClick={handleLogout}
+                >
+                  Keluar Akun
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
 
-      {/* ─── Sub-Navbar Bar ─── */}
+      {/* ─── Sub-Navbar Bar (Floating Card) ─── */}
       <div className="buyer-subnav-bar">
-        <div className="container buyer-subnav-inner">
-          <button
-            type="button"
-            className="btn-pesanan-saya"
-            onClick={() => setShowOrdersModal(true)}
-          >
-            Pesanan Saya
-          </button>
+        <div className="container">
+          <div className="buyer-subnav-inner">
+            <button
+              type="button"
+              className="btn-pesanan-saya"
+              onClick={() => setShowOrdersModal(true)}
+            >
+              Pesanan Saya
+            </button>
 
-          <nav className="buyer-nav-menu">
-            <Link to="/pembeli" className="buyer-nav-link active" onClick={clearSearch}>
-              Beranda
-            </Link>
-            <a href="#pasar" className="buyer-nav-link">
-              Pasar
-            </a>
-            <Link to="/tentang" className="buyer-nav-link">
-              Tentang
-            </Link>
-            <Link to="/bantuan" className="buyer-nav-link">
-              Pelaporan
-            </Link>
-          </nav>
+            <nav className="buyer-nav-menu">
+              <Link
+                to="/pembeli"
+                className={`buyer-nav-link ${!isSearching ? 'active' : ''}`}
+                onClick={clearSearch}
+              >
+                Beranda
+              </Link>
+              <a
+                href="#pasar"
+                className={`buyer-nav-link ${isSearching ? 'active' : ''}`}
+                onClick={handleOpenMarket}
+              >
+                Pasar
+              </a>
+              <Link to="/tentang" className="buyer-nav-link">
+                Tentang
+              </Link>
+              <Link to="/bantuan" className="buyer-nav-link">
+                Pelaporan
+              </Link>
+            </nav>
+          </div>
         </div>
       </div>
 
       {/* ─── Main Content ─── */}
       <main className="buyer-main-area">
         <div className="container">
-          {/* Kondisi 1: TAMPILAN PENCARIAN DITEMUKAN (Screen 2) */}
+          {/* Kondisi 1: TAMPILAN PENCARIAN DITEMUKAN / KATALOG PASAR (Screen 2) */}
           {isSearching ? (
             <div className="search-results-layout">
               {/* Sidebar Kategori */}
               <aside className="buyer-sidebar">
-                <div className="category-menu-card">
-                  <button
-                    type="button"
-                    className={`category-item ${selectedCategory === 'Sayuran' ? 'active' : ''}`}
-                    onClick={() => setSelectedCategory(selectedCategory === 'Sayuran' ? null : 'Sayuran')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🌱</span> Sayuran
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`category-item ${selectedCategory === 'Buah' ? 'active' : ''}`}
-                    onClick={() => setSelectedCategory(selectedCategory === 'Buah' ? null : 'Buah')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🍎</span> Buah-Buahan
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`category-item ${selectedCategory === 'Rempah' ? 'active' : ''}`}
-                    onClick={() => setSelectedCategory(selectedCategory === 'Rempah' ? null : 'Rempah')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🌿</span> Rempah-Rempah
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                </div>
+                <CategoryList
+                  selectedCategory={selectedCategory}
+                  onSelect={handleSelectCategory}
+                  variant="sidebar"
+                />
               </aside>
 
               {/* Area Hasil Pencarian */}
               <section className="search-results-content">
                 <div className="search-header-row">
-                  <h1 className="search-title">Pencarian Ditemukan</h1>
+                  <h1 className="search-title">
+                    {activeSearch
+                      ? 'Pencarian Ditemukan'
+                      : selectedCategory
+                        ? `Kategori: ${selectedCategory}`
+                        : 'Pasar Hasil Pertanian'}
+                  </h1>
                   <button type="button" className="btn-reset-search" onClick={clearSearch}>
-                    &times; Bersihkan Pencarian
+                    &times; Kembali ke Beranda
                   </button>
                 </div>
 
@@ -300,7 +322,7 @@ export default function BuyerDashboardPage() {
                 ) : (
                   <div className="product-grid search-grid">
                     {filteredProducts.map((p) => (
-                      <ProductCard key={p.id} product={p} />
+                      <ProductCard key={p.id} product={p} onClick={() => goToProductDetail(p)} />
                     ))}
                   </div>
                 )}
@@ -312,38 +334,11 @@ export default function BuyerDashboardPage() {
               {/* ─── Hero Section with Sidebar Categories ─── */}
               <div className="buyer-hero-grid">
                 {/* Left: Sidebar Categories Card */}
-                <div className="category-menu-card">
-                  <button
-                    type="button"
-                    className="category-item"
-                    onClick={() => setSelectedCategory('Sayuran')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🌱</span> Sayuran
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="category-item"
-                    onClick={() => setSelectedCategory('Buah')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🍎</span> Buah-Buahan
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="category-item"
-                    onClick={() => setSelectedCategory('Rempah')}
-                  >
-                    <span className="cat-icon-text">
-                      <span className="cat-emoji">🌿</span> Rempah-Rempah
-                    </span>
-                    <span className="cat-chevron">&rsaquo;</span>
-                  </button>
-                </div>
+                <CategoryList
+                  selectedCategory={selectedCategory}
+                  onSelect={handleSelectCategory}
+                  variant="card"
+                />
 
                 {/* Center: Hero Main Banner */}
                 <div className="hero-main-banner">
@@ -359,7 +354,7 @@ export default function BuyerDashboardPage() {
                     <button
                       type="button"
                       className="btn-temukan"
-                      onClick={() => setSelectedCategory('Sayuran')}
+                      onClick={() => handleSelectCategory('Sayuran')}
                     >
                       Temukan Sekarang
                     </button>
@@ -378,7 +373,7 @@ export default function BuyerDashboardPage() {
                     <button
                       type="button"
                       className="btn-pesan"
-                      onClick={() => setSelectedCategory('Buah')}
+                      onClick={() => handleSelectCategory('Buah-Buahan')}
                     >
                       Pesan
                     </button>
@@ -422,7 +417,7 @@ export default function BuyerDashboardPage() {
                   <button
                     type="button"
                     className="btn-lainnya"
-                    onClick={() => setSelectedCategory('Sayuran')}
+                    onClick={() => handleSelectCategory('Sayuran')}
                   >
                     Lainnya &rarr;
                   </button>
@@ -430,7 +425,7 @@ export default function BuyerDashboardPage() {
 
                 <div className="product-grid">
                   {vegetables.map((p) => (
-                    <ProductCard key={p.id} product={p} />
+                    <ProductCard key={p.id} product={p} onClick={() => goToProductDetail(p)} />
                   ))}
                 </div>
               </section>
@@ -444,7 +439,11 @@ export default function BuyerDashboardPage() {
                       <div className="article-overlay">
                         <h3 className="article-title">{art.title}</h3>
                         <p className="article-desc">{art.desc}</p>
-                        <button type="button" className="btn-article-more">
+                        <button
+                          type="button"
+                          className="btn-article-more"
+                          onClick={() => setSelectedArticle(art)}
+                        >
                           Lihat Lebih Lanjut
                         </button>
                       </div>
@@ -463,7 +462,7 @@ export default function BuyerDashboardPage() {
                   <button
                     type="button"
                     className="btn-lainnya"
-                    onClick={() => setSelectedCategory('Buah')}
+                    onClick={() => handleSelectCategory('Buah-Buahan')}
                   >
                     Lainnya &rarr;
                   </button>
@@ -471,7 +470,7 @@ export default function BuyerDashboardPage() {
 
                 <div className="product-grid">
                   {fruits.map((p) => (
-                    <ProductCard key={p.id} product={p} />
+                    <ProductCard key={p.id} product={p} onClick={() => goToProductDetail(p)} />
                   ))}
                 </div>
               </section>
@@ -480,10 +479,33 @@ export default function BuyerDashboardPage() {
         </div>
       </main>
 
-      {/* ─── Modal Pesanan Saya (Simulasi) ─── */}
+      {/* ─── Modal Artikel Edukasi ─── */}
+      {selectedArticle && (
+        <div className="modal-backdrop" onClick={() => setSelectedArticle(null)}>
+          <div className="modal-box modal-article" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>{selectedArticle.title}</h2>
+              <button
+                type="button"
+                className="btn-close-modal"
+                onClick={() => setSelectedArticle(null)}
+              >
+                &times;
+              </button>
+            </div>
+            <div className="modal-body">
+              <img src={selectedArticle.img} alt={selectedArticle.title} className="article-modal-img" />
+              <p className="article-modal-text">{selectedArticle.desc}</p>
+              <p className="article-modal-text">{selectedArticle.fullText}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── Modal Pesanan Saya ─── */}
       {showOrdersModal && (
         <div className="modal-backdrop" onClick={() => setShowOrdersModal(false)}>
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-box modal-orders-list" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h2>Pesanan Saya</h2>
               <button
@@ -494,19 +516,22 @@ export default function BuyerDashboardPage() {
                 &times;
               </button>
             </div>
-            <div className="modal-body">
-              <div className="order-item">
-                <img
-                  src="https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=200&q=80"
-                  alt="Tomat"
-                  className="order-img"
-                />
-                <div className="order-info">
-                  <h4>Tomat Merah Segar (2 Kg)</h4>
-                  <p className="order-price">Rp24.000</p>
-                  <span className="order-status badge-success">Dalam Pengiriman</span>
-                </div>
-              </div>
+            <div className="modal-body orders-scroll-body">
+              {buyerOrders.length === 0 ? (
+                <p className="empty-orders-text">Belum ada pesanan. Yuk pilih produk segar terlebih dahulu!</p>
+              ) : (
+                buyerOrders.map((ord) => (
+                  <div key={ord.id} className="order-item">
+                    <img src={ord.img} alt={ord.productName} className="order-img" />
+                    <div className="order-info">
+                      <h4>{ord.productName} ({ord.quantityKg} Kg)</h4>
+                      <p className="order-price">{ord.totalPrice}</p>
+                      <p className="order-addr">{ord.address}</p>
+                      <span className="order-status badge-success">{ord.status}</span>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -527,10 +552,73 @@ export default function BuyerDashboardPage() {
   );
 }
 
-// ─── Sub-Component: Product Card ─────────────────────────────────────────────
-function ProductCard({ product }) {
+// ─── Sub-Component: Category Sidebar ─────────────────────────────────────────
+function CategoryList({ selectedCategory, onSelect, variant }) {
+  const categories = [
+    {
+      key: 'Sayuran',
+      label: 'Sayuran',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008468" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 20h10" />
+          <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+        </svg>
+      ),
+    },
+    {
+      key: 'Buah-Buahan',
+      label: 'Buah-Buahan',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e86343" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+          <path d="M10 2c1 .5 2 2 2 5" />
+        </svg>
+      ),
+    },
+    {
+      key: 'Rempah-Rempah',
+      label: 'Rempah-Rempah',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c2d12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="12" rx="7" ry="4" transform="rotate(-35 12 12)" />
+          <path d="M7.5 16.5C10 14 14 10 16.5 7.5" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
-    <div className="buyer-product-card">
+    <div className={variant === 'sidebar' ? 'category-sidebar-list' : 'category-menu-card'}>
+      {categories.map((cat) => (
+        <button
+          key={cat.key}
+          type="button"
+          className={`category-item ${selectedCategory === cat.key ? 'active' : ''}`}
+          onClick={() => onSelect(cat.key)}
+        >
+          <span className="cat-icon-text">
+            <span className="cat-svg-icon">{cat.icon}</span>
+            {cat.label}
+          </span>
+          <span className="cat-chevron">&rsaquo;</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ─── Sub-Component: Product Card (Floating Image Card sesuai Desain) ─────────
+function ProductCard({ product, onClick }) {
+  return (
+    <div
+      className="buyer-product-card"
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onClick?.()}
+    >
       <div className="product-img-wrap">
         <img src={product.img} alt={product.name} className="product-thumb" />
       </div>
@@ -542,7 +630,9 @@ function ProductCard({ product }) {
           <span className="product-unit">{product.unit}</span>
         </div>
         <div className="product-location">{product.location}</div>
-        <div className="product-sold">{product.sold}</div>
+        <div className="product-sold">
+          Terjual: <strong>{product.sold}</strong>
+        </div>
       </div>
     </div>
   );

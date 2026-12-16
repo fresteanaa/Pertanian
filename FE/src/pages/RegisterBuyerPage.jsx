@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { authApi } from '../services/api';
 import './RegisterBuyerPage.css';
 
 export default function RegisterBuyerPage() {
@@ -8,6 +9,7 @@ export default function RegisterBuyerPage() {
     namaPengguna: '',
     noHp: '',
   });
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -15,26 +17,32 @@ export default function RegisterBuyerPage() {
     if (error) setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.namaPengguna.trim() || !form.noHp.trim()) {
       setError('Nama Pengguna dan No HP wajib diisi.');
       return;
     }
 
-    sessionStorage.setItem('pending_registration', JSON.stringify({
-      role: 'pembeli',
-      ...form,
-    }));
+    setLoading(true);
+    try {
+      const payload = { role: 'pembeli', ...form };
+      await authApi.register(payload);
 
-    navigate('/verifikasi-otp', {
-      state: {
-        role: 'pembeli',
-        namaPengguna: form.namaPengguna,
-        noHp: `+62${form.noHp}`,
-        email: 'ra********@gmail.com',
-      },
-    });
+      sessionStorage.setItem('pending_registration', JSON.stringify(payload));
+
+      navigate('/verifikasi-otp', {
+        state: {
+          role: 'pembeli',
+          namaPengguna: form.namaPengguna,
+          noHp: `+62${form.noHp}`,
+        },
+      });
+    } catch (err) {
+      setError(err.message || 'Gagal memproses pendaftaran.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -110,8 +118,8 @@ export default function RegisterBuyerPage() {
               <Link to="/daftar" className="buyer-back-link">
                 &larr; Ganti Role
               </Link>
-              <button type="submit" className="btn-buyer-submit">
-                Lanjutkan Mendaftar &rarr;
+              <button type="submit" className="btn-buyer-submit" disabled={loading}>
+                {loading ? 'Memproses...' : 'Lanjutkan Mendaftar →'}
               </button>
             </div>
           </form>
@@ -121,10 +129,10 @@ export default function RegisterBuyerPage() {
       {/* ─── Footer ─── */}
       <footer className="buyer-footer">
         <div className="buyer-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
-            <a href="#kebijakan">Kebijakan Privasi</a>
-            <a href="#syarat">Syarat dan Ketentuan</a>
+            <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
             <Link to="/bantuan">Bantuan &amp; Kontak</Link>
           </div>
         </div>

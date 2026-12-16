@@ -1,7 +1,7 @@
 import React from 'react';
 import './AboutPage.css';
 
-export default function AboutPage() {
+   export default function AboutPage() {
   const handleBack = () => {
     if (window.history.length > 1) {
       window.history.back();
@@ -102,7 +102,7 @@ export default function AboutPage() {
       {/* ─── Footer ─── */}
       <footer className="about-footer">
         <div className="container about-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
             <a href="/kebijakan-privasi">Kebijakan Privasi</a>
             <a href="/syarat-ketentuan">Syarat dan Ketentuan</a>

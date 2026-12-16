@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { authApi } from '../services/api';
 import './OtpVerificationPage.css';
 
 export default function OtpVerificationPage() {
@@ -7,10 +8,11 @@ export default function OtpVerificationPage() {
   const location = useLocation();
 
   // Ambil state dari pendaftaran jika ada, atau gunakan default dari desain
-  const userTarget = location.state?.email || location.state?.noHp || 'ra********@gmail.com';
+  const userTarget = location.state?.noHp || location.state?.email || 'ra********@gmail.com';
 
   const [otp, setOtp] = useState(['', '', '', '', '']);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const [resendTimer, setResendTimer] = useState(60);
   const [isResending, setIsResending] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
@@ -88,7 +90,7 @@ export default function OtpVerificationPage() {
     }, 600);
   };
 
-  const handleVerify = (e) => {
+  const handleVerify = async (e) => {
     e.preventDefault();
     const fullCode = otp.join('');
 
@@ -97,11 +99,28 @@ export default function OtpVerificationPage() {
       return;
     }
 
-    // Simulasi verifikasi berhasil
-    setSuccessMessage('Verifikasi Berhasil! Mengalihkan ke halaman masuk...');
-    setTimeout(() => {
-      navigate('/masuk');
-    }, 1500);
+    setLoading(true);
+    setError('');
+    try {
+      let pending = null;
+      try {
+        const raw = sessionStorage.getItem('pending_registration');
+        pending = raw ? JSON.parse(raw) : null;
+      } catch {
+        pending = null;
+      }
+
+      await authApi.verifyOtp({ otp: fullCode, registration: pending });
+      sessionStorage.removeItem('pending_registration');
+      setSuccessMessage('Verifikasi Berhasil! Mengalihkan ke halaman masuk...');
+      setTimeout(() => {
+        navigate('/masuk');
+      }, 1200);
+    } catch (err) {
+      setError(err.message || 'Kode OTP tidak valid. Silakan coba lagi.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -160,8 +179,8 @@ export default function OtpVerificationPage() {
 
             {/* Verification Button */}
             <div className="otp-action-wrap">
-              <button type="submit" className="btn-otp-verify">
-                Verifikasi
+              <button type="submit" className="btn-otp-verify" disabled={loading}>
+                {loading ? 'Memverifikasi...' : 'Verifikasi'}
               </button>
             </div>
           </form>
@@ -171,10 +190,10 @@ export default function OtpVerificationPage() {
       {/* ─── Footer ─── */}
       <footer className="otp-footer">
         <div className="otp-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
-            <a href="#kebijakan">Kebijakan Privasi</a>
-            <a href="#syarat">Syarat dan Ketentuan</a>
+            <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
+            <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
             <Link to="/bantuan">Bantuan &amp; Kontak</Link>
           </div>
         </div>

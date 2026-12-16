@@ -1,7 +1,9 @@
 import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './FreshProduce.css';
 
 export default function FreshProduce() {
+  const navigate = useNavigate();
   const products = [
     {
       id: 1,
@@ -44,15 +46,23 @@ export default function FreshProduce() {
             <span className="badge-harvest">Baru Saja Dipanen</span>
             <h2 className="produce-heading">Sayuran Segar</h2>
           </div>
-          <a href="#lainnya" className="produce-more-link">
+          <Link to="/pasar" className="produce-more-link">
             Lainnya <i className="fa-solid fa-arrow-right"></i>
-          </a>
+          </Link>
         </div>
 
         {/* Product Grid */}
         <div className="produce-grid">
           {products.map((product) => (
-            <div key={product.id} className="produce-card">
+            <div
+              key={product.id}
+              className="produce-card"
+              onClick={() => navigate(`/produk/${product.id}`)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && navigate(`/produk/${product.id}`)}
+              style={{ cursor: 'pointer' }}
+            >
               <div className="produce-img-wrap">
                 <img src={product.image} alt={product.name} />
               </div>

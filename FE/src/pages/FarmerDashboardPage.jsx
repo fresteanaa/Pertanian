@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { farmerApi } from '../services/api';
 import './FarmerDashboardPage.css';
 
@@ -22,6 +22,29 @@ const DEFAULT_HARVESTS = [
     location: 'Brebes, Jawa Tengah',
     stock: '120 Kg',
     img: 'https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?auto=format&fit=crop&w=500&q=80',
+  },
+];
+
+const DEFAULT_FARMER_ORDERS = [
+  {
+    id: 'ORD-101',
+    buyerName: 'Ramayuda Mahardika',
+    productName: 'Tomat Merah Segar',
+    quantity: '10 Kg',
+    totalPrice: 'Rp120.000',
+    status: 'Menunggu Konfirmasi',
+    orderDate: '16 Nov 2026, 14:30 WIB',
+    location: 'Bandung, Jawa Barat',
+  },
+  {
+    id: 'ORD-102',
+    buyerName: 'Siti Aminah',
+    productName: 'Cabai Rawit Merah',
+    quantity: '5 Kg',
+    totalPrice: 'Rp150.000',
+    status: 'Menunggu Konfirmasi',
+    orderDate: '16 Nov 2026, 16:15 WIB',
+    location: 'Semarang, Jawa Tengah',
   },
 ];
 
@@ -48,15 +71,48 @@ const FARMER_ARTICLES = [
 ];
 
 export default function FarmerDashboardPage() {
-  const [harvests, setHarvests] = useState(DEFAULT_HARVESTS);
-  const [orders, setOrders] = useState([]);
+  const navigate = useNavigate();
+  const [harvests, setHarvests] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pehtani_farmer_harvests');
+      return saved ? JSON.parse(saved) : DEFAULT_HARVESTS;
+    } catch {
+      return DEFAULT_HARVESTS;
+    }
+  });
+  const [orders, setOrders] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pehtani_farmer_orders');
+      return saved ? JSON.parse(saved) : DEFAULT_FARMER_ORDERS;
+    } catch {
+      return DEFAULT_FARMER_ORDERS;
+    }
+  });
   const [searchQuery, setSearchQuery] = useState('');
 
   // Modals state
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingCropId, setEditingCropId] = useState(null);
   const [showOrdersModal, setShowOrdersModal] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState(null);
 
-  // Form input untuk tambah panen
+  const savedUser = useMemo(() => {
+    try {
+      const u = localStorage.getItem('user');
+      return u ? JSON.parse(u) : null;
+    } catch {
+      return null;
+    }
+  }, []);
+  const farmerName = savedUser?.name || 'rudi_hartanto';
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('/masuk');
+  };
+
+  // Form input untuk tambah / edit panen
   const [newCrop, setNewCrop] = useState({
     name: '',
     category: 'Sayuran',
@@ -74,7 +130,7 @@ export default function FarmerDashboardPage() {
         setHarvests(backendHarvests);
       }
       const backendOrders = await farmerApi.getOrders();
-      if (backendOrders) {
+      if (backendOrders && backendOrders.length > 0) {
         setOrders(backendOrders);
       }
     }
@@ -87,7 +143,39 @@ export default function FarmerDashboardPage() {
     h.location.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // Handle submit tambah hasil panen
+  const openAddModal = () => {
+    setEditingCropId(null);
+    setNewCrop({
+      name: '',
+      category: 'Sayuran',
+      price: '',
+      location: 'Lembang, Jawa Barat',
+      stock: '',
+      img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80',
+    });
+    setShowAddModal(true);
+  };
+
+  const openEditModal = (crop) => {
+    setEditingCropId(crop.id);
+    setNewCrop({
+      name: crop.name,
+      category: crop.category,
+      price: String(crop.price).replace(/[^\d]/g, ''),
+      location: crop.location,
+      stock: String(crop.stock).replace(/[^\d]/g, ''),
+      img: crop.img,
+    });
+    setShowAddModal(true);
+  };
+
+  const handleDeleteHarvest = (cropId) => {
+    const updated = harvests.filter((h) => h.id !== cropId);
+    setHarvests(updated);
+    localStorage.setItem('pehtani_farmer_harvests', JSON.stringify(updated));
+  };
+
+  // Handle submit tambah / edit hasil panen
   const handleAddHarvest = async (e) => {
     e.preventDefault();
     if (!newCrop.name || !newCrop.price || !newCrop.stock) {
@@ -101,19 +189,21 @@ export default function FarmerDashboardPage() {
       stock: newCrop.stock.toLowerCase().includes('kg') ? newCrop.stock : `${newCrop.stock} Kg`,
     };
 
-    // Kirim ke backend Next.js
-    await farmerApi.addHarvest(payload);
-
-    // Update state tampilan frontend
-    setHarvests([
-      {
-        id: Date.now(),
-        ...payload,
-      },
-      ...harvests,
-    ]);
+    if (editingCropId !== null) {
+      const updated = harvests.map((item) =>
+        item.id === editingCropId ? { ...item, ...payload } : item
+      );
+      setHarvests(updated);
+      localStorage.setItem('pehtani_farmer_harvests', JSON.stringify(updated));
+    } else {
+      await farmerApi.addHarvest(payload);
+      const updated = [{ id: Date.now(), ...payload }, ...harvests];
+      setHarvests(updated);
+      localStorage.setItem('pehtani_farmer_harvests', JSON.stringify(updated));
+    }
 
     setShowAddModal(false);
+    setEditingCropId(null);
     setNewCrop({
       name: '',
       category: 'Sayuran',
@@ -127,9 +217,11 @@ export default function FarmerDashboardPage() {
   // Handle konfirmasi pesanan pembeli
   const handleConfirmOrder = async (orderId) => {
     await farmerApi.confirmOrder(orderId);
-    setOrders((prev) =>
-      prev.map((ord) => (ord.id === orderId ? { ...ord, status: 'Dikonfirmasi' } : ord))
+    const updated = orders.map((ord) =>
+      ord.id === orderId ? { ...ord, status: 'Dikonfirmasi' } : ord
     );
+    setOrders(updated);
+    localStorage.setItem('pehtani_farmer_orders', JSON.stringify(updated));
     alert(`Pesanan ${orderId} berhasil dikonfirmasi!`);
   };
 
@@ -162,8 +254,8 @@ export default function FarmerDashboardPage() {
           </div>
 
           {/* User Profile */}
-          <div className="farmer-profile-chip">
-            <span className="farmer-username">rudi_hartanto</span>
+          <div className="farmer-profile-chip" onClick={handleLogout} title="Klik untuk keluar akun" style={{ cursor: 'pointer' }}>
+            <span className="farmer-username">{farmerName}</span>
             <div className="farmer-avatar-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -212,7 +304,7 @@ export default function FarmerDashboardPage() {
               <button
                 type="button"
                 className="btn-tambah-panen"
-                onClick={() => setShowAddModal(true)}
+                onClick={openAddModal}
               >
                 Tambah Hasil Panen
               </button>
@@ -233,6 +325,22 @@ export default function FarmerDashboardPage() {
                     <span className="harvest-category">{crop.category}</span>
                     <div className="harvest-price">{crop.price}</div>
                     <div className="harvest-location">{crop.location}</div>
+                    <div className="harvest-card-actions">
+                      <button
+                        type="button"
+                        className="btn-harvest-edit"
+                        onClick={() => openEditModal(crop)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-harvest-delete"
+                        onClick={() => handleDeleteHarvest(crop.id)}
+                      >
+                        Hapus
+                      </button>
+                    </div>
                   </div>
 
                   {/* Info Pasokan Stok Kanan */}
@@ -256,7 +364,11 @@ export default function FarmerDashboardPage() {
                   <div className="farmer-article-overlay">
                     <h3 className="farmer-article-title">{art.title}</h3>
                     <p className="farmer-article-desc">{art.desc}</p>
-                    <button type="button" className="btn-article-more">
+                    <button
+                      type="button"
+                      className="btn-article-more"
+                      onClick={() => setSelectedArticle(art)}
+                    >
                       Lihat Lebih Lanjut
                     </button>
                   </div>
@@ -273,7 +385,7 @@ export default function FarmerDashboardPage() {
         <div className="modal-backdrop" onClick={() => setShowAddModal(false)}>
           <div className="modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>Tambah Hasil Panen Baru</h2>
+              <h2>{editingCropId !== null ? 'Edit Hasil Panen' : 'Tambah Hasil Panen Baru'}</h2>
               <button
                 type="button"
                 className="btn-close-modal"
@@ -414,10 +526,36 @@ export default function FarmerDashboardPage() {
         </div>
       )}
 
+      {/* ─── MODAL 3: Detail Artikel Petani ─── */}
+      {selectedArticle && (
+        <div className="modal-backdrop" onClick={() => setSelectedArticle(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>{selectedArticle.title}</h2>
+              <button
+                type="button"
+                className="btn-close-modal"
+                onClick={() => setSelectedArticle(null)}
+              >
+                &times;
+              </button>
+            </div>
+            <img
+              src={selectedArticle.img}
+              alt={selectedArticle.title}
+              style={{ width: '100%', height: 190, objectFit: 'cover', borderRadius: 8, marginBottom: 14 }}
+            />
+            <p style={{ fontSize: 14, lineHeight: 1.65, color: '#334155', margin: 0 }}>
+              {selectedArticle.desc}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* ─── Footer ─── */}
       <footer className="farmer-footer">
         <div className="container farmer-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2026, PEHTANI</span>
           <div className="footer-links">
             <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
             <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>

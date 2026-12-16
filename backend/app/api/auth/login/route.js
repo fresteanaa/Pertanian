@@ -6,14 +6,14 @@ const users = [
     id: 1,
     name: 'Petani Demo',
     email: 'petani@pehtani.com',
-    password: 'password123',
+    password: '123456',
     role: 'petani',
   },
   {
     id: 2,
     name: 'Pembeli Demo',
     email: 'pembeli@pehtani.com',
-    password: 'password123',
+    password: '123456',
     role: 'pembeli',
   },
 ];

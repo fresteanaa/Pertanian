@@ -313,6 +313,43 @@
   color: #008468;
 }
 
+.harvest-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-harvest-edit,
+.btn-harvest-delete {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid transparent;
+}
+
+.btn-harvest-edit {
+  background-color: #ecfdf5;
+  color: #008468;
+  border-color: #a7f3d0;
+}
+
+.btn-harvest-edit:hover {
+  background-color: #d1fae5;
+}
+
+.btn-harvest-delete {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.btn-harvest-delete:hover {
+  background-color: #fee2e2;
+}
+
 /* ─── Section: Artikel Terkait ─── */
 .farmer-articles-section {
   margin-bottom: 40px;

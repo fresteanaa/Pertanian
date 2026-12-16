@@ -66,7 +66,7 @@ export default function BackendHomePage() {
     <main style={{ maxWidth: 860, margin: '40px auto', padding: '0 20px' }}>
       <div style={{ backgroundColor: '#ffffff', borderRadius: 12, padding: 32, boxShadow: '0 1px 3px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-          <span style={{ fontSize: 32 }}>🌿</span>
+          <span style={{ fontSize: 32 }}></span>
           <div>
             <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: '#008468' }}>
               PehTani Backend API
@@ -78,7 +78,7 @@ export default function BackendHomePage() {
         </div>
 
         <div style={{ padding: '12px 16px', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 8, color: '#065f46', fontSize: 14, marginBottom: 28 }}>
-          🟢 Server Backend API berjalan normal di port <strong>5000</strong>.
+          Server Backend API berjalan normal di port <strong>5000</strong>.
         </div>
 
         <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16, color: '#1e293b' }}>
