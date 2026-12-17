@@ -1,10 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { productsApi } from '../services/api';
 import {
   INITIAL_PRODUCTS,
   getProductById,
   getRelatedProducts,
   parsePriceNumber,
+  formatSoldValue,
+  normalizeCategory,
 } from '../data/productsData';
 import './BuyerDashboardPage.css';
 import './ProductDetailPage.css';
@@ -25,10 +28,33 @@ export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const product = useMemo(() => getProductById(id, INITIAL_PRODUCTS), [id]);
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+
+  useEffect(() => {
+    async function loadProducts() {
+      const apiData = await productsApi.getAll();
+      if (Array.isArray(apiData) && apiData.length > 0) {
+        const normalized = apiData.map((item) => ({
+          ...item,
+          category: normalizeCategory(item.category),
+          sold: formatSoldValue(item.sold),
+          summary:
+            item.summary ||
+            item.description ||
+            `${item.name} segar langsung dari petani ${item.location}.`,
+        }));
+        const existingNames = new Set(normalized.map((p) => p.name.toLowerCase()));
+        const extras = INITIAL_PRODUCTS.filter((p) => !existingNames.has(p.name.toLowerCase()));
+        setProducts([...normalized, ...extras]);
+      }
+    }
+    loadProducts();
+  }, []);
+
+  const product = useMemo(() => getProductById(id, products), [id, products]);
   const relatedProducts = useMemo(
-    () => getRelatedProducts(product, INITIAL_PRODUCTS, 3),
-    [product]
+    () => getRelatedProducts(product, products, 3),
+    [product, products]
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -48,11 +74,13 @@ export default function ProductDetailPage() {
       return {};
     }
   });
-  const [showReviewForm, setShowReviewForm] = useState(false);
-  const [newRating, setNewRating] = useState(5);
+  const [newRating, setNewRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
   const [newComment, setNewComment] = useState('');
+  const [reviewError, setReviewError] = useState('');
+  const [reviewSuccess, setReviewSuccess] = useState('');
 
-  const [buyerOrders, setBuyerOrders] = useState(() => {
+  const [buyerOrders] = useState(() => {
     try {
       const saved = localStorage.getItem('pehtani_buyer_orders');
       return saved ? JSON.parse(saved) : DEFAULT_ORDERS;
@@ -65,7 +93,11 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setQty(1);
     setActiveTab('detail');
-    setShowReviewForm(false);
+    setNewRating(0);
+    setHoverRating(0);
+    setNewComment('');
+    setReviewError('');
+    setReviewSuccess('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
@@ -77,7 +109,7 @@ export default function ProductDetailPage() {
       return null;
     }
   }, []);
-  const userName = savedUser?.name || 'anindi';
+  const userName = savedUser?.name || 'ramayuda';
 
   const unitPrice = parsePriceNumber(product.price);
   const subtotal = unitPrice * qty;
@@ -125,7 +157,14 @@ export default function ProductDetailPage() {
 
   const handleAddReview = (e) => {
     e.preventDefault();
-    if (!newComment.trim()) return;
+    if (newRating < 1) {
+      setReviewError('Silakan pilih rating bintang terlebih dahulu.');
+      return;
+    }
+    if (!newComment.trim()) {
+      setReviewError('Silakan tulis ulasan Anda terlebih dahulu.');
+      return;
+    }
 
     const reviewObj = {
       id: `rev-user-${Date.now()}`,
@@ -139,10 +178,16 @@ export default function ProductDetailPage() {
       [product.id]: [reviewObj, ...(customReviewsMap[product.id] || [])],
     };
     setCustomReviewsMap(updatedMap);
-    localStorage.setItem('pehtani_product_reviews', JSON.stringify(updatedMap));
+    try {
+      localStorage.setItem('pehtani_product_reviews', JSON.stringify(updatedMap));
+    } catch {
+      // ignore storage errors
+    }
     setNewComment('');
-    setNewRating(5);
-    setShowReviewForm(false);
+    setNewRating(0);
+    setHoverRating(0);
+    setReviewError('');
+    setReviewSuccess('Terima kasih! Ulasan Anda berhasil dikirim.');
   };
 
   return (
@@ -314,44 +359,7 @@ export default function ProductDetailPage() {
 
               {/* ─── Ulasan Section ─── */}
               <section className="detail-reviews-section">
-                <div className="reviews-header-row">
-                  <h2 className="reviews-heading">Ulasan</h2>
-                  <button
-                    type="button"
-                    className="btn-write-review"
-                    onClick={() => setShowReviewForm((prev) => !prev)}
-                  >
-                    {showReviewForm ? 'Batal' : '+ Tulis Ulasan'}
-                  </button>
-                </div>
-
-                {showReviewForm && (
-                  <form className="review-form-box" onSubmit={handleAddReview}>
-                    <div className="review-rating-select">
-                      <span>Rating:</span>
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          className={`star-pick ${star <= newRating ? 'active' : ''}`}
-                          onClick={() => setNewRating(star)}
-                        >
-                          ★
-                        </button>
-                      ))}
-                    </div>
-                    <textarea
-                      rows={3}
-                      placeholder="Bagikan pengalaman Anda tentang kesegaran produk ini..."
-                      value={newComment}
-                      onChange={(e) => setNewComment(e.target.value)}
-                      required
-                    />
-                    <button type="submit" className="btn-submit-review">
-                      Kirim Ulasan
-                    </button>
-                  </form>
-                )}
+                <h2 className="reviews-heading">Ulasan</h2>
 
                 {displayedReviews.length === 0 ? (
                   <div className="review-empty-card">
@@ -372,6 +380,60 @@ export default function ProductDetailPage() {
                     ))}
                   </div>
                 )}
+              </section>
+
+              {/* ─── Berikan Ulasan dan Rating ─── */}
+              <section className="detail-give-review-section">
+                <h2 className="give-review-heading">Berikan Ulasan dan Rating</h2>
+
+                <form className="give-review-form" onSubmit={handleAddReview} noValidate>
+                  <div
+                    className="give-review-stars"
+                    role="radiogroup"
+                    aria-label="Pilih rating bintang"
+                    onMouseLeave={() => setHoverRating(0)}
+                  >
+                    {[1, 2, 3, 4, 5].map((star) => {
+                      const activeStar = star <= (hoverRating || newRating);
+                      return (
+                        <button
+                          key={star}
+                          type="button"
+                          className={`give-star-btn ${activeStar ? 'active' : ''}`}
+                          onMouseEnter={() => setHoverRating(star)}
+                          onClick={() => {
+                            setNewRating(star);
+                            if (reviewError) setReviewError('');
+                            if (reviewSuccess) setReviewSuccess('');
+                          }}
+                          aria-label={`${star} bintang`}
+                          aria-pressed={newRating === star}
+                        >
+                          &#9733;
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <textarea
+                    className="give-review-textarea"
+                    rows={4}
+                    placeholder="Ulasan..."
+                    value={newComment}
+                    onChange={(e) => {
+                      setNewComment(e.target.value);
+                      if (reviewError) setReviewError('');
+                      if (reviewSuccess) setReviewSuccess('');
+                    }}
+                  />
+
+                  {reviewError && <div className="give-review-error">{reviewError}</div>}
+                  {reviewSuccess && <div className="give-review-success">{reviewSuccess}</div>}
+
+                  <button type="submit" className="btn-submit-review-full">
+                    Kirim Ulasan
+                  </button>
+                </form>
               </section>
             </div>
 
@@ -407,7 +469,12 @@ export default function ProductDetailPage() {
                   </div>
                 ) : (
                   <ul className="info-penting-list">
-                    {(product.infoPenting || []).map((info, idx) => (
+                    {(
+                      product.infoPenting || [
+                        'Produk dipetik langsung oleh petani mitra saat pesanan masuk.',
+                        'Minimal pembelian: 1 Kg.',
+                      ]
+                    ).map((info, idx) => (
                       <li key={idx}>{info}</li>
                     ))}
                   </ul>
@@ -459,100 +526,6 @@ export default function ProductDetailPage() {
         </div>
       </main>
 
-      {/* ─── Modal Checkout / Pembayaran ─── */}
-      {showCheckoutModal && (
-        <div className="modal-backdrop" onClick={() => setShowCheckoutModal(false)}>
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2>Konfirmasi Pembelian</h2>
-              <button
-                type="button"
-                className="btn-close-modal"
-                onClick={() => setShowCheckoutModal(false)}
-              >
-                &times;
-              </button>
-            </div>
-
-            <div className="modal-body">
-              <div className="detail-product-top">
-                <img src={product.img} alt={product.name} className="detail-product-img" />
-                <div className="detail-product-meta">
-                  <span className="detail-cat-badge">{product.category}</span>
-                  <h3>{product.name}</h3>
-                  <p className="detail-price">
-                    {product.price} <span>&times; {qty} Kg</span>
-                  </p>
-                  <p className="detail-loc">{product.location}</p>
-                </div>
-              </div>
-
-              {checkoutSuccess ? (
-                <div className="order-success-box">
-                  <p>{checkoutSuccess}</p>
-                  <div className="order-success-actions">
-                    <button
-                      type="button"
-                      className="btn-view-orders"
-                      onClick={() => {
-                        setShowCheckoutModal(false);
-                        setShowOrdersModal(true);
-                      }}
-                    >
-                      Lihat Pesanan Saya
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-close-secondary"
-                      onClick={() => setShowCheckoutModal(false)}
-                    >
-                      Tutup
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form className="order-form" onSubmit={handleConfirmOrder}>
-                  <div className="order-address-field">
-                    <label htmlFor="checkoutAddress">Alamat Pengiriman:</label>
-                    <input
-                      id="checkoutAddress"
-                      type="text"
-                      placeholder="Masukkan alamat lengkap pengiriman..."
-                      value={orderAddress}
-                      onChange={(e) => setOrderAddress(e.target.value)}
-                      required
-                    />
-                  </div>
-
-                  <div className="order-address-field">
-                    <label htmlFor="paymentMethod">Metode Pembayaran:</label>
-                    <select
-                      id="paymentMethod"
-                      value={paymentMethod}
-                      onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="checkout-select"
-                    >
-                      <option value="Transfer Bank">Transfer Bank (VA)</option>
-                      <option value="QRIS">QRIS / Dompet Digital</option>
-                      <option value="COD">Bayar di Tempat (COD)</option>
-                    </select>
-                  </div>
-
-                  <div className="order-total-row">
-                    <span>Total Pembayaran:</span>
-                    <strong>Rp {subtotal.toLocaleString('id-ID')}</strong>
-                  </div>
-
-                  <button type="submit" className="btn-place-order">
-                    Lakukan Pembayaran &rarr;
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* ─── Modal Pesanan Saya ─── */}
       {showOrdersModal && (
         <div className="modal-backdrop" onClick={() => setShowOrdersModal(false)}>
@@ -591,7 +564,7 @@ export default function ProductDetailPage() {
       {/* ─── Footer ─── */}
       <footer className="buyer-footer">
         <div className="container buyer-footer-inner">
-          <span className="footer-copy">@2026, PEHTANI</span>
+          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
           <div className="footer-links">
             <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
             <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
