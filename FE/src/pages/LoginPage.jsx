@@ -35,7 +35,12 @@ export default function LoginPage() {
       if (data.user) {
         localStorage.setItem('user', JSON.stringify(data.user));
       }
-      const targetRoute = data.user?.role === 'petani' || form.email.includes('petani') ? '/petani' : '/pembeli';
+      const targetRoute =
+        data.user?.role === 'admin' || form.email.toLowerCase().includes('admin')
+          ? '/admin'
+          : data.user?.role === 'petani' || form.email.includes('petani')
+            ? '/petani'
+            : '/pembeli';
       navigate(targetRoute);
     } catch (err) {
       setError(err.message || 'Terjadi kesalahan saat masuk. Coba lagi.');

@@ -494,7 +494,14 @@ export default function FarmerDashboardPage() {
                 </p>
               ) : (
                 orders.map((ord) => (
-                  <div key={ord.id} className="farmer-order-card">
+                  <div
+                    key={ord.id}
+                    className="farmer-order-card farmer-order-card-clickable"
+                    onClick={() => {
+                      setShowOrdersModal(false);
+                      navigate(`/petani/pesanan/${ord.id}`, { state: { order: ord } });
+                    }}
+                  >
                     <div className="order-details">
                       <div className="order-header-line">
                         <span className="order-id">{ord.id}</span>
@@ -509,15 +516,27 @@ export default function FarmerDashboardPage() {
                       <span className="order-meta">{ord.location} &bull; {ord.orderDate}</span>
                     </div>
 
-                    {ord.status !== 'Dikonfirmasi' && (
+                    <div className="order-card-actions" onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
-                        className="btn-confirm-action"
-                        onClick={() => handleConfirmOrder(ord.id)}
+                        className="btn-order-detail"
+                        onClick={() => {
+                          setShowOrdersModal(false);
+                          navigate(`/petani/pesanan/${ord.id}`, { state: { order: ord } });
+                        }}
                       >
-                        Konfirmasi Pesanan &check;
+                        Detail
                       </button>
-                    )}
+                      {ord.status !== 'Dikonfirmasi' && (
+                        <button
+                          type="button"
+                          className="btn-confirm-action"
+                          onClick={() => handleConfirmOrder(ord.id)}
+                        >
+                          Konfirmasi &check;
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))
               )}

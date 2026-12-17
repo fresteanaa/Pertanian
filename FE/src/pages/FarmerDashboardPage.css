@@ -641,6 +641,40 @@
   color: #94a3b8;
 }
 
+.farmer-order-card-clickable {
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.farmer-order-card-clickable:hover {
+  border-color: #008468;
+  box-shadow: 0 3px 10px rgba(0, 132, 104, 0.08);
+}
+
+.order-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-order-detail {
+  background-color: #ffffff;
+  color: #008468;
+  border: 1px solid #008468;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-order-detail:hover {
+  background-color: #ecfdf5;
+}
+
 .btn-confirm-action {
   background-color: #ff6b35;
   color: #ffffff;

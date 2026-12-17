@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { INITIAL_PRODUCTS, parsePriceNumber } from '../data/productsData';
+import { farmerApi } from '../services/api';
 import './CheckoutPage.css';
 
 const SHIPPING_FEE = 1000;
@@ -129,13 +130,37 @@ export default function CheckoutPage() {
         id: orderId,
         buyerName: form.namaPenerima.trim(),
         productName: product.name,
+        productImg: product.img,
+        unitPrice,
+        quantityKg: qty,
         quantity: `${qty} Kg`,
+        productSubtotal,
+        shippingFee: SHIPPING_FEE,
+        handlingFee: HANDLING_FEE,
+        totalPayment,
         totalPrice: `Rp${totalPayment.toLocaleString('id-ID')}`,
-        status: 'Menunggu Konfirmasi',
+        status: 'Menunggu Konfirmasi Petani',
         orderDate: 'Baru saja',
         location: `${form.kota.trim()}`,
+        payment: {
+          method: 'Transfer Bank',
+          paymentNumber: `312312412515${Date.now().toString().slice(-5)}`,
+          accountNumber: '1238851789',
+          bankName: 'BCA',
+          accountHolder: form.namaPenerima.trim(),
+        },
+        shipping: {
+          phone: form.noHp.trim(),
+          recipientName: form.namaPenerima.trim(),
+          fullAddress: form.alamatLengkap.trim(),
+          city: form.kota.trim(),
+          postalCode: form.kodePos.trim(),
+          farmerNote: form.catatanPetani.trim() || '-',
+          courierNote: form.catatanKurir.trim() || '-',
+        },
       };
       localStorage.setItem('pehtani_farmer_orders', JSON.stringify([farmerOrder, ...existingFarmer]));
+      farmerApi.createOrder(farmerOrder);
     } catch {
       // ignore storage errors
     }

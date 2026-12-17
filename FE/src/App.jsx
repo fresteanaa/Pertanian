@@ -23,6 +23,8 @@ import TermsPage from './pages/TermsPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CheckoutPage from './pages/CheckoutPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import FarmerOrderDetailPage from './pages/FarmerOrderDetailPage';
 
 // ─── Halaman Utama Landing Page ────────────────────────────────────────────
 function HomePage() {
@@ -50,6 +52,8 @@ export default function App() {
         {/* Fitur Beranda Petani (Role Petani) */}
         <Route path="/petani" element={<FarmerDashboardPage />} />
         <Route path="/beranda-petani" element={<FarmerDashboardPage />} />
+        <Route path="/petani/pesanan" element={<FarmerOrderDetailPage />} />
+        <Route path="/petani/pesanan/:id" element={<FarmerOrderDetailPage />} />
 
         {/* Fitur Pasar & Beranda Pembeli (Role Pembeli) */}
         <Route path="/pembeli" element={<BuyerDashboardPage />} />
@@ -91,6 +95,10 @@ export default function App() {
 
         {/* Halaman Syarat dan Ketentuan */}
         <Route path="/syarat-ketentuan" element={<TermsPage />} />
+
+        {/* Halaman Admin (Daftar Pelaporan & Daftar Pengguna) */}
+        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin/pelaporan" element={<AdminDashboardPage />} />
       </Routes>
     </BrowserRouter>
   );

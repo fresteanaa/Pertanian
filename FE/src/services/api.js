@@ -130,6 +130,36 @@ export const farmerApi = {
     }
   },
 
+  // Ambil detail pesanan petani berdasarkan ID
+  getOrderById: async (orderId) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/farmer/orders/${encodeURIComponent(orderId)}`);
+      if (!res.ok) throw new Error('Gagal memuat detail pesanan');
+      const json = await res.json();
+      return json.data;
+    } catch (err) {
+      console.warn('Gagal memuat detail pesanan dari backend, menggunakan fallback lokal.');
+      return null;
+    }
+  },
+
+  // Simpan pesanan baru dari checkout pembeli
+  createOrder: async (orderData) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/farmer/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData),
+      });
+      if (!res.ok) throw new Error('Gagal mencatat pesanan');
+      const json = await res.json();
+      return json.data;
+    } catch (err) {
+      console.warn('Menyimpan pesanan ke localStorage (mode offline).');
+      return orderData;
+    }
+  },
+
   // Konfirmasi pesanan pembeli
   confirmOrder: async (orderId) => {
     try {

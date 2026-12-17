@@ -1,0 +1,464 @@
+/* ==========================================================================
+   PehTani — Admin Dashboard Page (Daftar Pelaporan & Daftar Pengguna)
+   ========================================================================== */
+
+.admin-dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #1e293b;
+}
+
+.admin-dashboard a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.admin-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ─── Top Navbar ─── */
+.admin-top-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #94a3b8;
+  padding: 18px 0;
+}
+
+.admin-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.admin-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.admin-logo .logo-peh {
+  color: #1e3a2e;
+}
+
+.admin-logo .logo-tani {
+  color: #008468;
+  font-style: italic;
+}
+
+.admin-search-wrap {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.admin-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 13.5px;
+  color: #1e293b;
+  font-family: inherit;
+  outline: none;
+}
+
+.admin-search-input::placeholder {
+  color: #e2e8f0;
+  font-style: normal;
+}
+
+.admin-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.admin-username {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.admin-avatar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Main Area ─── */
+.admin-main {
+  flex: 1;
+  padding: 40px 0 64px 0;
+}
+
+.admin-page-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0 0 28px 0;
+  letter-spacing: -0.4px;
+}
+
+.admin-layout-grid {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 28px;
+  align-items: stretch;
+  min-height: 430px;
+}
+
+/* ─── Left Sidebar ─── */
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.admin-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 13px 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.admin-menu-item:hover {
+  color: #008468;
+}
+
+.admin-menu-item.active {
+  color: #008468;
+  font-weight: 700;
+}
+
+.admin-menu-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-menu-item:not(.active) .admin-menu-left svg {
+  color: #111827;
+}
+
+.admin-menu-item.active .admin-menu-left svg {
+  color: #008468;
+}
+
+.admin-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 10px 2px;
+  margin-top: 40px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  font-family: inherit;
+  align-self: flex-start;
+  transition: color 0.15s ease;
+}
+
+.admin-logout-btn:hover {
+  color: #008468;
+}
+
+/* ─── Right Content: Reports Grid ─── */
+.admin-content-area {
+  width: 100%;
+}
+
+.admin-reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.admin-report-card {
+  background-color: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-report-card:hover {
+  border-color: #008468;
+  box-shadow: 0 4px 14px rgba(0, 132, 104, 0.08);
+}
+
+.report-date {
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.report-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.2px;
+}
+
+.report-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #1e293b;
+  margin: 0 0 18px 0;
+}
+
+.report-reporter {
+  font-size: 12px;
+  font-style: italic;
+  color: #334155;
+  margin-bottom: 14px;
+}
+
+.report-reporter span {
+  color: #008468;
+  font-weight: 700;
+}
+
+.report-status-pill {
+  border: none;
+  border-radius: 9999px;
+  padding: 6px 18px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.report-status-pill:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.report-status-pill.status-pending {
+  background-color: #f26f43;
+}
+
+.report-status-pill.status-done {
+  background-color: #8b5cf6;
+  padding: 6px 26px;
+}
+
+/* ─── Users Grid (Daftar Pengguna Tab) ─── */
+.admin-users-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.admin-user-card {
+  background-color: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-card-date {
+  font-size: 11.5px;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.user-card-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0 0 2px 0;
+}
+
+.user-card-handle {
+  font-size: 12px;
+  font-style: italic;
+  color: #475569;
+}
+
+.user-role-pill {
+  border-radius: 9999px;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.user-role-pill.role-farmer {
+  background-color: #008468;
+}
+
+.user-role-pill.role-buyer {
+  background-color: #f26f43;
+}
+
+.user-card-meta {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.admin-empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* ─── Modal Detail Pelaporan ─── */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.admin-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.admin-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #008468;
+}
+
+.admin-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.admin-modal-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+.admin-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.admin-btn-toggle-action {
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-btn-toggle-action:hover {
+  background-color: #006f57;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .admin-layout-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .admin-logout-btn {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-navbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .admin-search-wrap {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .admin-reports-grid,
+  .admin-users-grid {
+    grid-template-columns: 1fr;
+  }
+}

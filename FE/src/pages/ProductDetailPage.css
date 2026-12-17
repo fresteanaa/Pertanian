@@ -221,95 +221,11 @@
   margin-top: 38px;
 }
 
-.reviews-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
 .reviews-heading {
   font-size: 20px;
   font-weight: 800;
   color: #1e293b;
-  margin: 0;
-}
-
-.btn-write-review {
-  background: none;
-  border: 1px solid #008468;
-  color: #008468;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.btn-write-review:hover {
-  background: #f0fdf4;
-}
-
-.review-form-box {
-  border: 1px solid #5fa895;
-  border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 14px;
-  background: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.review-rating-select {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-}
-
-.star-pick {
-  background: none;
-  border: none;
-  font-size: 20px;
-  color: #cbd5e1;
-  cursor: pointer;
-  padding: 0 2px;
-}
-
-.star-pick.active {
-  color: #facc15;
-}
-
-.review-form-box textarea {
-  width: 100%;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 13px;
-  font-family: inherit;
-  resize: vertical;
-  box-sizing: border-box;
-  outline: none;
-}
-
-.review-form-box textarea:focus {
-  border-color: #008468;
-}
-
-.btn-submit-review {
-  align-self: flex-end;
-  background-color: #008468;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 7px 14px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
+  margin: 0 0 14px 0;
 }
 
 .reviews-stack {
@@ -360,6 +276,106 @@
   text-align: center;
 }
 
+/* ─── Berikan Ulasan dan Rating ─── */
+.detail-give-review-section {
+  margin-top: 40px;
+}
+
+.give-review-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.2px;
+}
+
+.give-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.give-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.give-star-btn {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 24px;
+  line-height: 1;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.12s ease, transform 0.1s ease;
+}
+
+.give-star-btn:hover {
+  transform: scale(1.08);
+}
+
+.give-star-btn.active {
+  color: #facc15;
+}
+
+.give-review-textarea {
+  width: 100%;
+  min-height: 115px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #1e293b;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+.give-review-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.give-review-textarea:focus {
+  border-color: #008468;
+}
+
+.give-review-error {
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.give-review-success {
+  font-size: 12px;
+  color: #008468;
+  font-weight: 600;
+}
+
+.btn-submit-review-full {
+  width: 100%;
+  height: 40px;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-submit-review-full:hover {
+  background-color: #006f57;
+  transform: translateY(-1px);
+}
+
 /* ─── Right Column: Photo & Tabs ─── */
 .detail-right-col {
   display: flex;
@@ -368,8 +384,8 @@
 
 .detail-hero-photo-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3.4;
-  border-radius: 12px;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 10px;
   overflow: hidden;
   background-color: #f8fafc;
   margin-bottom: 24px;

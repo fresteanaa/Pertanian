@@ -55,6 +55,18 @@ export default function BackendHomePage() {
       color: '#ea580c',
     },
     {
+      method: 'POST',
+      path: '/api/farmer/orders',
+      desc: 'Mencatat pesanan baru dari pembeli untuk ditindaklanjuti petani.',
+      color: '#16a34a',
+    },
+    {
+      method: 'GET',
+      path: '/api/farmer/orders/ORD-101',
+      desc: 'Mendapatkan detail lengkap pemesanan (pembayaran & pengiriman) berdasarkan ID pesanan.',
+      color: '#0891b2',
+    },
+    {
       method: 'PATCH',
       path: '/api/farmer/orders',
       desc: 'Mengonfirmasi pesanan masuk dari pembeli.',

@@ -1,41 +1,29 @@
 import { NextResponse } from 'next/server';
+import {
+  incomingOrders,
+  findFarmerOrder,
+  addFarmerOrder,
+} from '../../../../lib/farmerOrdersStore';
 
-// Data Pesanan Masuk yang Butuh Konfirmasi Petani
-let incomingOrders = [
-  {
-    id: 'ORD-101',
-    buyerName: 'Ramayuda Mahardika',
-    productName: 'Tomat Merah Segar',
-    quantity: '10 Kg',
-    totalPrice: 'Rp120.000',
-    status: 'Menunggu Konfirmasi',
-    orderDate: '16 Nov 2026, 14:30 WIB',
-    location: 'Bandung, Jawa Barat',
-  },
-  {
-    id: 'ORD-102',
-    buyerName: 'Siti Aminah',
-    productName: 'Cabai Rawit Merah',
-    quantity: '5 Kg',
-    totalPrice: 'Rp150.000',
-    status: 'Menunggu Konfirmasi',
-    orderDate: '16 Nov 2026, 16:15 WIB',
-    location: 'Semarang, Jawa Tengah',
-  },
-  {
-    id: 'ORD-103',
-    buyerName: 'Budi Santoso',
-    productName: 'Tomat Merah Segar',
-    quantity: '15 Kg',
-    totalPrice: 'Rp180.000',
-    status: 'Dikonfirmasi',
-    orderDate: '15 Nov 2026, 10:00 WIB',
-    location: 'Jakarta Selatan',
-  },
-];
+// GET /api/farmer/orders - Mengambil daftar pesanan masuk (atau satu pesanan via ?id=)
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get('id');
 
-// GET /api/farmer/orders - Mengambil daftar pesanan masuk
-export async function GET() {
+  if (id) {
+    const order = findFarmerOrder(id);
+    if (!order) {
+      return NextResponse.json(
+        { message: 'Pesanan tidak ditemukan.' },
+        { status: 404 }
+      );
+    }
+    return NextResponse.json({
+      status: 'success',
+      data: order,
+    });
+  }
+
   return NextResponse.json({
     status: 'success',
     count: incomingOrders.length,
@@ -43,12 +31,33 @@ export async function GET() {
   });
 }
 
+// POST /api/farmer/orders - Mencatat pesanan baru dari pembeli
+export async function POST(request) {
+  try {
+    const body = await request.json();
+    const created = addFarmerOrder(body);
+
+    return NextResponse.json(
+      {
+        message: 'Pesanan berhasil diteruskan ke petani.',
+        data: created,
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      { message: 'Gagal menyimpan pesanan.', error: error.message },
+      { status: 500 }
+    );
+  }
+}
+
 // PATCH /api/farmer/orders - Mengonfirmasi pesanan
 export async function PATCH(request) {
   try {
     const { orderId, status } = await request.json();
 
-    const order = incomingOrders.find((o) => o.id === orderId);
+    const order = findFarmerOrder(orderId);
     if (!order) {
       return NextResponse.json(
         { message: 'Pesanan tidak ditemukan.' },
