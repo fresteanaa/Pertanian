@@ -178,11 +178,16 @@ export const farmerApi = {
   },
 };
 
-// ─── 3. Products API (Marketplace Pembeli) ──────────────────────────────────
+// ─── 3. Products API (Marketplace & Pencarian Pembeli) ──────────────────────
 export const productsApi = {
-  getAll: async () => {
+  getAll: async (params = {}) => {
     try {
-      const res = await fetch(`${API_BASE_URL}/products`);
+      const qs = new URLSearchParams();
+      if (params.search) qs.set('search', params.search);
+      if (params.kategori) qs.set('kategori', params.kategori);
+      const query = qs.toString();
+      const url = query ? `${API_BASE_URL}/products?${query}` : `${API_BASE_URL}/products`;
+      const res = await fetch(url);
       if (!res.ok) throw new Error('Gagal mengambil data produk');
       const json = await res.json();
       return json.data;
