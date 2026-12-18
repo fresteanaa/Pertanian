@@ -34,15 +34,25 @@ export default function ProductDetailPage() {
     async function loadProducts() {
       const apiData = await productsApi.getAll();
       if (Array.isArray(apiData) && apiData.length > 0) {
-        const normalized = apiData.map((item) => ({
-          ...item,
-          category: normalizeCategory(item.category),
-          sold: formatSoldValue(item.sold),
-          summary:
-            item.summary ||
-            item.description ||
-            `${item.name} segar langsung dari petani ${item.location}.`,
-        }));
+        const normalized = apiData.map((item) => {
+          const fallback =
+            INITIAL_PRODUCTS.find(
+              (p) =>
+                Number(p.id) === Number(item.id) ||
+                p.name.toLowerCase() === String(item.name || '').toLowerCase()
+            ) || {};
+          return {
+            ...fallback,
+            ...item,
+            category: normalizeCategory(item.category || fallback.category),
+            sold: formatSoldValue(item.sold || fallback.sold),
+            summary:
+              item.summary ||
+              item.description ||
+              fallback.summary ||
+              `${item.name} segar langsung dari petani ${item.location}.`,
+          };
+        });
         const existingNames = new Set(normalized.map((p) => p.name.toLowerCase()));
         const extras = INITIAL_PRODUCTS.filter((p) => !existingNames.has(p.name.toLowerCase()));
         setProducts([...normalized, ...extras]);
@@ -66,7 +76,7 @@ export default function ProductDetailPage() {
   const [showOrdersModal, setShowOrdersModal] = useState(false);
 
   // Reviews per product (gabungan default + ulasan user di localStorage)
-  const [customReviewsMap, setCustomReviewsMap] = useState(() => {
+  const [customReviewsMap] = useState(() => {
     try {
       const saved = localStorage.getItem('pehtani_product_reviews');
       return saved ? JSON.parse(saved) : {};
@@ -74,11 +84,6 @@ export default function ProductDetailPage() {
       return {};
     }
   });
-  const [newRating, setNewRating] = useState(0);
-  const [hoverRating, setHoverRating] = useState(0);
-  const [newComment, setNewComment] = useState('');
-  const [reviewError, setReviewError] = useState('');
-  const [reviewSuccess, setReviewSuccess] = useState('');
 
   const [buyerOrders] = useState(() => {
     try {
@@ -93,11 +98,6 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setQty(1);
     setActiveTab('detail');
-    setNewRating(0);
-    setHoverRating(0);
-    setNewComment('');
-    setReviewError('');
-    setReviewSuccess('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
@@ -123,7 +123,7 @@ export default function ProductDetailPage() {
     e.preventDefault();
     const q = searchQuery.trim();
     if (q) {
-      navigate(`/pembeli?search=${encodeURIComponent(q)}`);
+      navigate(`/pencarian?search=${encodeURIComponent(q)}`);
     } else {
       navigate('/pasar');
     }
@@ -153,41 +153,6 @@ export default function ProductDetailPage() {
       // ignore storage errors
     }
     navigate('/pemesanan', { state: { product, qty } });
-  };
-
-  const handleAddReview = (e) => {
-    e.preventDefault();
-    if (newRating < 1) {
-      setReviewError('Silakan pilih rating bintang terlebih dahulu.');
-      return;
-    }
-    if (!newComment.trim()) {
-      setReviewError('Silakan tulis ulasan Anda terlebih dahulu.');
-      return;
-    }
-
-    const reviewObj = {
-      id: `rev-user-${Date.now()}`,
-      rating: newRating,
-      comment: newComment.trim(),
-      author: userName,
-    };
-
-    const updatedMap = {
-      ...customReviewsMap,
-      [product.id]: [reviewObj, ...(customReviewsMap[product.id] || [])],
-    };
-    setCustomReviewsMap(updatedMap);
-    try {
-      localStorage.setItem('pehtani_product_reviews', JSON.stringify(updatedMap));
-    } catch {
-      // ignore storage errors
-    }
-    setNewComment('');
-    setNewRating(0);
-    setHoverRating(0);
-    setReviewError('');
-    setReviewSuccess('Terima kasih! Ulasan Anda berhasil dikirim.');
   };
 
   return (
@@ -276,7 +241,7 @@ export default function ProductDetailPage() {
               <Link to="/pembeli" className="buyer-nav-link">
                 Beranda
               </Link>
-              <Link to="/pasar" className="buyer-nav-link active">
+              <Link to="/pasar" className="buyer-nav-link">
                 Pasar
               </Link>
               <Link to="/tentang" className="buyer-nav-link">
@@ -380,60 +345,6 @@ export default function ProductDetailPage() {
                     ))}
                   </div>
                 )}
-              </section>
-
-              {/* ─── Berikan Ulasan dan Rating ─── */}
-              <section className="detail-give-review-section">
-                <h2 className="give-review-heading">Berikan Ulasan dan Rating</h2>
-
-                <form className="give-review-form" onSubmit={handleAddReview} noValidate>
-                  <div
-                    className="give-review-stars"
-                    role="radiogroup"
-                    aria-label="Pilih rating bintang"
-                    onMouseLeave={() => setHoverRating(0)}
-                  >
-                    {[1, 2, 3, 4, 5].map((star) => {
-                      const activeStar = star <= (hoverRating || newRating);
-                      return (
-                        <button
-                          key={star}
-                          type="button"
-                          className={`give-star-btn ${activeStar ? 'active' : ''}`}
-                          onMouseEnter={() => setHoverRating(star)}
-                          onClick={() => {
-                            setNewRating(star);
-                            if (reviewError) setReviewError('');
-                            if (reviewSuccess) setReviewSuccess('');
-                          }}
-                          aria-label={`${star} bintang`}
-                          aria-pressed={newRating === star}
-                        >
-                          &#9733;
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <textarea
-                    className="give-review-textarea"
-                    rows={4}
-                    placeholder="Ulasan..."
-                    value={newComment}
-                    onChange={(e) => {
-                      setNewComment(e.target.value);
-                      if (reviewError) setReviewError('');
-                      if (reviewSuccess) setReviewSuccess('');
-                    }}
-                  />
-
-                  {reviewError && <div className="give-review-error">{reviewError}</div>}
-                  {reviewSuccess && <div className="give-review-success">{reviewSuccess}</div>}
-
-                  <button type="submit" className="btn-submit-review-full">
-                    Kirim Ulasan
-                  </button>
-                </form>
               </section>
             </div>
 
