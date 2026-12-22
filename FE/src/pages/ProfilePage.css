@@ -1,0 +1,365 @@
+/* ==========================================================================
+   PehTani — Shared Profile Page (Penjual, Pembeli, & Admin Detail Pengguna)
+   ========================================================================== */
+
+.pf-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #111827;
+}
+
+.pf-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.pf-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ─── Top Navbar ─── */
+.pf-top-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #94a3b8;
+  padding: 18px 0;
+}
+
+.pf-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pf-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pf-logo .logo-peh {
+  color: #1e3a2e;
+}
+
+.pf-logo .logo-tani {
+  color: #008468;
+  font-style: italic;
+}
+
+.pf-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-username {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pf-avatar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Main Area ─── */
+.pf-main {
+  flex: 1;
+  padding: 36px 0 64px 0;
+}
+
+.pf-content-wrap {
+  max-width: 900px;
+}
+
+.pf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.pf-back-btn:hover {
+  color: #008468;
+}
+
+.pf-back-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── 2-Column Layout ─── */
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.pf-left-col,
+.pf-right-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-left-col {
+  gap: 12px;
+}
+
+.pf-right-col {
+  gap: 14px;
+}
+
+.pf-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.pf-section-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.pf-badges-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 4px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pf-pill.pill-active {
+  background-color: #2f70d6;
+}
+
+.pf-pill.pill-inactive {
+  background-color: #e11d2a;
+}
+
+.pf-pill.pill-buyer {
+  background-color: #f26f43;
+}
+
+.pf-pill.pill-farmer {
+  background-color: #008468;
+}
+
+/* Form Fields */
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-field label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.pf-input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: #111827;
+  font-family: inherit;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pf-input:focus {
+  border-color: #008468;
+}
+
+.pf-row-two {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+}
+
+/* Photo Upload & Preview */
+.pf-upload-bar {
+  display: flex;
+  align-items: stretch;
+  height: 38px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.pf-upload-name {
+  flex: 1;
+  border: none;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: #111827;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.pf-upload-name::placeholder {
+  color: #334155;
+}
+
+.pf-upload-btn {
+  width: 42px;
+  border: none;
+  border-left: 1px solid #334155;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pf-upload-btn:hover {
+  background-color: #ecfdf5;
+}
+
+.pf-file-hidden {
+  display: none;
+}
+
+.pf-photo-preview {
+  width: 100%;
+  height: 235px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  cursor: pointer;
+}
+
+.pf-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-feedback-msg {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #008468;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.pf-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-pf-deactivate {
+  width: 100%;
+  height: 38px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f26f43;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.btn-pf-deactivate:hover {
+  background-color: #e05a2d;
+}
+
+.btn-pf-save {
+  width: 100%;
+  height: 38px;
+  border: none;
+  border-radius: 6px;
+  background-color: #008468;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.btn-pf-save:hover {
+  background-color: #006f57;
+}
+
+.pf-logout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 6px 2px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  font-family: inherit;
+  align-self: flex-start;
+}
+
+.pf-logout-link:hover {
+  color: #008468;
+}
+
+@media (max-width: 860px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
