@@ -1,0 +1,296 @@
+/* ==========================================================================
+   PehTani — Admin Report Detail Page (/admin/pelaporan/:id)
+   ========================================================================== */
+
+.ard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #111827;
+}
+
+.ard-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ard-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ─── Top Navbar ─── */
+.ard-top-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #94a3b8;
+  padding: 18px 0;
+}
+
+.ard-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ard-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ard-logo .logo-peh {
+  color: #1e3a2e;
+}
+
+.ard-logo .logo-tani {
+  color: #008468;
+  font-style: italic;
+}
+
+.ard-search-wrap {
+  flex: 1;
+  max-width: 480px;
+}
+
+.ard-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 13.5px;
+  color: #1e293b;
+  font-family: inherit;
+  outline: none;
+}
+
+.ard-search-input::placeholder {
+  color: #f1f5f9;
+}
+
+.ard-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ard-username {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ard-avatar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Main Area ─── */
+.ard-main {
+  flex: 1;
+  padding: 36px 0 64px 0;
+}
+
+.ard-content-wrap {
+  max-width: 900px;
+}
+
+.ard-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 34px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.ard-back-btn:hover {
+  color: #008468;
+}
+
+.ard-back-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ard-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 10px;
+}
+
+.ard-date {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #008468;
+}
+
+.ard-status-pill {
+  border: none;
+  border-radius: 9999px;
+  padding: 5px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ard-status-pill.status-pending {
+  background-color: #f26f43;
+}
+
+.ard-status-pill.status-done {
+  background-color: #8b5cf6;
+  padding: 5px 24px;
+}
+
+.ard-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 22px 0;
+  letter-spacing: -0.3px;
+}
+
+.ard-block {
+  margin-bottom: 30px;
+  max-width: 440px;
+}
+
+.ard-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.ard-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #111827;
+  margin: 0;
+}
+
+.ard-subheading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+
+.ard-response-text {
+  font-size: 13.5px;
+  color: #1e293b;
+  margin: 0 0 14px 0;
+}
+
+.ard-reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ard-reply-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.ard-reply-textarea:focus {
+  border-color: #008468;
+}
+
+.ard-saved-msg {
+  font-size: 12.5px;
+  color: #008468;
+  font-weight: 600;
+}
+
+.btn-ard-submit {
+  align-self: flex-start;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-ard-submit:hover {
+  background-color: #006f57;
+}
+
+.ard-evidence-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ard-evidence-thumb-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+}
+
+.ard-evidence-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ard-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.ard-lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 10px;
+}
