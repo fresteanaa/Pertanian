@@ -1,0 +1,427 @@
+/* ==========================================================================
+   PehTani — Add Product / Harvest Page (Sisi Penjual)
+   ========================================================================== */
+
+.add-product-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #111827;
+}
+
+.add-product-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ap-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ─── Top Navbar ─── */
+.ap-top-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #94a3b8;
+  padding: 18px 0;
+}
+
+.ap-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ap-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ap-logo .logo-peh {
+  color: #1e3a2e;
+}
+
+.ap-logo .logo-tani {
+  color: #008468;
+  font-style: italic;
+}
+
+.ap-profile-wrap {
+  position: relative;
+}
+
+.ap-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.ap-profile-chip:hover {
+  background-color: #f8fafc;
+}
+
+.ap-username {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ap-avatar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 180px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+  z-index: 40;
+}
+
+.ap-profile-dropdown button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ap-profile-dropdown button:hover {
+  background-color: #f8fafc;
+  color: #008468;
+}
+
+.ap-profile-dropdown button.text-danger {
+  color: #dc2626;
+}
+
+/* ─── Main Content ─── */
+.ap-main {
+  flex: 1;
+  padding: 36px 0 64px 0;
+}
+
+.ap-content-wrap {
+  max-width: 900px;
+}
+
+.ap-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.ap-back-btn:hover {
+  color: #008468;
+}
+
+.ap-back-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-back-btn:hover .ap-back-circle {
+  border-color: #008468;
+}
+
+.ap-error-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+/* ─── 2-Column Form Grid ─── */
+.ap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.ap-left-col,
+.ap-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ap-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ap-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 2px 0;
+  letter-spacing: -0.2px;
+}
+
+.ap-input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: #111827;
+  font-family: inherit;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ap-input::placeholder,
+.ap-textarea::placeholder,
+.ap-upload-name::placeholder {
+  color: #334155;
+  font-weight: 500;
+}
+
+.ap-input:focus,
+.ap-textarea:focus {
+  border-color: #008468;
+}
+
+.ap-row-price {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+}
+
+.ap-rp-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.ap-rp-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid #334155;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+.ap-rp-input {
+  border-radius: 0 6px 6px 0;
+}
+
+.ap-row-two {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+}
+
+.ap-row-location {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+}
+
+.ap-textarea {
+  width: 100%;
+  min-height: 118px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #111827;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+/* ─── Upload Image Control & Preview ─── */
+.ap-upload-bar {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.ap-upload-name {
+  flex: 1;
+  border: none;
+  padding: 0 14px;
+  font-size: 13px;
+  color: #111827;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.ap-upload-btn {
+  width: 44px;
+  border: none;
+  border-left: 1px solid #334155;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ap-upload-btn:hover {
+  background-color: #ecfdf5;
+}
+
+.ap-file-hidden {
+  display: none;
+}
+
+.ap-preview-box {
+  width: 100%;
+  height: 225px;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ap-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ap-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Submit Button ─── */
+.ap-textarea-tall {
+  min-height: 145px;
+  font-size: 12.5px;
+}
+
+.ap-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.btn-ap-delete {
+  width: 44px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background-color: #ef233c;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-ap-delete:hover {
+  background-color: #d90429;
+  transform: translateY(-1px);
+}
+
+.btn-ap-submit {
+  width: 100%;
+  height: 42px;
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-ap-submit:hover:not(:disabled) {
+  background-color: #006f57;
+  transform: translateY(-1px);
+}
+
+.btn-ap-submit:disabled {
+  background-color: #94a3b8;
+  cursor: default;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 860px) {
+  .ap-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
