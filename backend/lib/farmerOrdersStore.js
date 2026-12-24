@@ -5,7 +5,7 @@ const DEFAULT_ORDERS = [
     buyerName: 'Ramayuda Mahardika',
     productName: 'Tomat Merah Segar',
     productImg:
-      'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80',
     unitPrice: 12000,
     quantityKg: 2,
     quantity: '2 Kg',
@@ -73,7 +73,7 @@ const DEFAULT_ORDERS = [
     buyerName: 'Budi Santoso',
     productName: 'Tomat Merah Segar',
     productImg:
-      'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80',
     unitPrice: 12000,
     quantityKg: 15,
     quantity: '15 Kg',
@@ -118,7 +118,7 @@ export function addFarmerOrder(payload) {
     productImg:
       payload.productImg ||
       payload.img ||
-      'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80',
     unitPrice: Number(payload.unitPrice) || 12000,
     quantityKg: Number(payload.quantityKg) || 1,
     quantity: payload.quantity || `${Number(payload.quantityKg) || 1} Kg`,
