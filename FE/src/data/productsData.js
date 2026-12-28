@@ -39,7 +39,7 @@ export const INITIAL_PRODUCTS = [
       },
     ],
     relatedIds: [4, 2, 3],
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: 2,
