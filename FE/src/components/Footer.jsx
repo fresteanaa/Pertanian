@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="main-footer">
       <div className="container footer-container">
         <div className="footer-copyright">
-          @2024, PEHTANI, Ramayuda Mahardika
+          @2024, PEHTANI
         </div>
         <div className="footer-links">
           <a href="/kebijakan-privasi">Kebijakan Privasi</a>
