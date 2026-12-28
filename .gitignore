@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+backend/.next/
+backend/out/
+
+# Environment variables (JANGAN commit password / API key ke GitHub)
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.local
+backend/.env.*.local
+FE/.env
+FE/.env.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
