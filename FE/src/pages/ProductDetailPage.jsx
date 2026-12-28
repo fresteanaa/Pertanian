@@ -20,7 +20,7 @@ const DEFAULT_ORDERS = [
     totalPrice: 'Rp24.000',
     status: 'Dalam Pengiriman',
     address: 'Jl. Merdeka No. 12, Bandung',
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=200&q=80',
+    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80',
   },
 ];
 
@@ -207,6 +207,16 @@ export default function ProductDetailPage() {
                   className="profile-dropdown-item"
                   onClick={() => {
                     setShowProfileMenu(false);
+                    navigate('/profil');
+                  }}
+                >
+                  Profil Saya
+                </button>
+                <button
+                  type="button"
+                  className="profile-dropdown-item"
+                  onClick={() => {
+                    setShowProfileMenu(false);
                     setShowOrdersModal(true);
                   }}
                 >
@@ -247,7 +257,7 @@ export default function ProductDetailPage() {
               <Link to="/tentang" className="buyer-nav-link">
                 Tentang
               </Link>
-              <Link to="/bantuan" className="buyer-nav-link">
+              <Link to="/pelaporan" className="buyer-nav-link">
                 Pelaporan
               </Link>
             </nav>
@@ -456,7 +466,23 @@ export default function ProductDetailPage() {
                 <p className="empty-orders-text">Belum ada pesanan.</p>
               ) : (
                 buyerOrders.map((ord) => (
-                  <div key={ord.id} className="order-item">
+                  <div
+                    key={ord.id}
+                    className="order-item"
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => {
+                      setShowOrdersModal(false);
+                      navigate(`/pesanan/${ord.id}`, { state: { order: ord } });
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setShowOrdersModal(false);
+                        navigate(`/pesanan/${ord.id}`, { state: { order: ord } });
+                      }
+                    }}
+                  >
                     <img src={ord.img} alt={ord.productName} className="order-img" />
                     <div className="order-info">
                       <h4>{ord.productName} ({ord.quantityKg} Kg)</h4>
