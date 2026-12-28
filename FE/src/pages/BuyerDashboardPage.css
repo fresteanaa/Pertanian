@@ -257,9 +257,8 @@
 }
 
 .buyer-nav-link.active {
-  color: #008468;
+  color: #111827;
   font-weight: 700;
-  border-bottom: 2px solid #008468;
 }
 
 /* ─── Main Content Area ─── */
@@ -278,10 +277,8 @@
 
 /* Category Sidebar Card (Hero) & Borderless List (Search View) */
 .category-menu-card {
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #ffffff;
-  overflow: hidden;
+  border: none;
+  background: transparent;
   display: flex;
   flex-direction: column;
   height: fit-content;
@@ -297,7 +294,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 12px;
+  padding: 14px 10px;
   border: none;
   background: transparent;
   border-bottom: 1px solid #cbd5e1;
@@ -312,12 +309,8 @@
 }
 
 .category-menu-card .category-item {
-  padding: 14px 18px;
-  border-bottom-color: #f1f5f9;
-}
-
-.category-menu-card .category-item:last-child {
-  border-bottom: none;
+  padding: 14px 10px;
+  border-bottom: 1px solid #cbd5e1;
 }
 
 .category-item:hover,
@@ -456,42 +449,52 @@
 
 /* ─── Step Process Bar ─── */
 .buyer-steps-bar {
+  position: relative;
   background-color: #008468;
   border-radius: 6px;
-  padding: 14px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 20px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: flex-start;
   color: #ffffff;
-  margin-bottom: 36px;
+  margin-bottom: 38px;
+}
+
+.buyer-steps-bar::before {
+  content: '';
+  position: absolute;
+  top: 33px;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.55);
+  z-index: 1;
 }
 
 .step-node {
+  position: relative;
+  z-index: 2;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 10px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .step-num {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background-color: #ffffff;
-  color: #008468;
+  background-color: #008468;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 800;
-}
-
-.step-connector {
-  flex: 1;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.4);
-  margin: 0 16px;
+  font-weight: 700;
 }
 
 /* ─── Group Section (Sayuran Segar & Buah-Buahan) ─── */
@@ -587,7 +590,7 @@
   z-index: 1;
   margin-top: -54px;
   padding: 66px 18px 16px 18px;
-  border: 1px solid #334155;
+  border: 1px solid #94a3b8;
   border-radius: 12px;
   background: #ffffff;
   display: flex;
@@ -659,13 +662,13 @@
 
 .articles-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.55fr 1fr 1fr;
   gap: 16px;
 }
 
 .article-card {
   position: relative;
-  height: 220px;
+  height: 270px;
   border-radius: 8px;
   overflow: hidden;
   background-color: #0f172a;
@@ -681,17 +684,18 @@
 .article-overlay {
   position: absolute;
   inset: 0;
-  padding: 20px 18px;
+  padding: 22px 20px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
   color: #ffffff;
 }
 
 .article-title {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.25;
   margin: 0 0 8px 0;
 }
 
@@ -699,9 +703,9 @@
   font-size: 11.5px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 12px 0;
+  margin: 0 0 14px 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -727,10 +731,10 @@
 /* ─── Search Results Layout (Screen 2) ─── */
 .search-results-layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 28px;
+  grid-template-columns: 220px 1fr;
+  gap: 36px;
   align-items: flex-start;
-  padding-top: 10px;
+  padding-top: 12px;
 }
 
 .buyer-sidebar {
@@ -749,10 +753,11 @@
 }
 
 .search-title {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 800;
   color: #008468;
   margin: 0;
+  letter-spacing: -0.3px;
 }
 
 .btn-reset-search {
@@ -775,6 +780,7 @@
 
 .search-grid {
   grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .empty-search-state {
@@ -1198,13 +1204,18 @@
   }
 
   .buyer-steps-bar {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: 1fr;
     gap: 14px;
+    padding: 18px 20px;
   }
 
-  .step-connector {
+  .buyer-steps-bar::before {
     display: none;
+  }
+
+  .step-node {
+    flex-direction: row;
+    text-align: left;
   }
 
   .buyer-footer-inner {
