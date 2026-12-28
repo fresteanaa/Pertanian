@@ -10,7 +10,7 @@ let harvests = [
     unit: '/ Kg',
     location: 'Lembang, Jawa Barat',
     stock: '50 Kg',
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=500&q=80',
+    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80',
   },
   {
     id: 2,
