@@ -1,0 +1,238 @@
+/* ==========================================================================
+   PehTani — Buyer Reports List Page (/pelaporan)
+   ========================================================================== */
+
+.buyer-reports-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: var(--font-family, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  color: #1e293b;
+}
+
+.buyer-reports-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.buyer-reports-page .container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.br-main {
+  flex: 1;
+  padding: 40px 0 64px 0;
+}
+
+.br-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.br-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+
+.btn-br-create {
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 26px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-br-create:hover {
+  background-color: #006f57;
+  transform: translateY(-1px);
+}
+
+/* ─── Cards Grid ─── */
+.br-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.br-card {
+  background-color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.br-card:hover {
+  border-color: #008468;
+  box-shadow: 0 4px 14px rgba(0, 132, 104, 0.08);
+}
+
+.br-card-date {
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.br-card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #008468;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.2px;
+}
+
+.br-card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #1e293b;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.br-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 5px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.br-status-pill.status-pending {
+  background-color: #f26f43;
+}
+
+.br-status-pill.status-done {
+  background-color: #8b5cf6;
+  padding: 5px 24px;
+}
+
+.br-empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* ─── Modal Form ─── */
+.br-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.br-form-error {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.br-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.br-form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.br-form-field input[type='text'],
+.br-form-field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.br-form-field input[type='text']:focus,
+.br-form-field textarea:focus {
+  border-color: #008468;
+}
+
+.br-upload-preview-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.br-upload-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.br-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn-br-submit {
+  background-color: #008468;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-br-submit:hover {
+  background-color: #006f57;
+}
+
+@media (max-width: 900px) {
+  .br-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .br-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .br-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
