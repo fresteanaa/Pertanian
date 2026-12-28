@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './AdminDashboardPage.css';
 
 const DEFAULT_REPORTS = [
@@ -46,55 +46,77 @@ const DEFAULT_USERS = [
     id: 'USR-01',
     name: 'ramayuda',
     fullName: 'Ramayuda Mahardika',
-    email: 'ramayuda@gmail.com',
+    email: 'ramayudaid@gmail.com',
+    phone: '08132151775',
+    fullAddress: 'Jl. Yos Sudarso, No 12',
+    city: 'Bandar Lampung',
+    district: 'Bumi Waras',
+    subDistrict: 'Sukaraja',
+    postalCode: '35224',
     role: 'Pembeli',
-    location: 'Bandung, Jawa Barat',
-    joined: '12 Oktober 2024',
+    status: 'Aktif',
   },
   {
     id: 'USR-02',
     name: 'rudi_hartanto',
     fullName: 'Rudi Hartanto',
-    email: 'rudi.petani@gmail.com',
+    businessName: 'Pertanian Makmur Jaya',
+    email: 'rudihartanto@gmail.com',
+    phone: '08132151775',
+    fullAddress: 'Jl. Sudirman, No 12',
+    city: 'Bandung',
+    district: 'Bumi Waras',
+    subDistrict: 'Sukaraja',
+    postalCode: '31566',
     role: 'Petani',
-    location: 'Lembang, Jawa Barat',
-    joined: '15 Oktober 2024',
+    status: 'Aktif',
   },
   {
     id: 'USR-03',
-    name: 'siti_aminah',
-    fullName: 'Siti Aminah',
-    email: 'siti.aminah@gmail.com',
+    name: 'budi_santoso',
+    fullName: 'Budi santoso',
+    email: 'budisants@gmail.com',
+    phone: '085611223344',
+    fullAddress: 'Jl. Kemang Raya No. 88',
+    city: 'Jakarta Selatan',
+    district: 'Mampang Prapatan',
+    subDistrict: 'Bangka',
+    postalCode: '12730',
     role: 'Pembeli',
-    location: 'Semarang, Jawa Tengah',
-    joined: '20 Oktober 2024',
+    status: 'Aktif',
   },
   {
     id: 'USR-04',
-    name: 'andi_pratama',
-    fullName: 'Andi Pratama',
-    email: 'andi.pratama@gmail.com',
-    role: 'Pembeli',
-    location: 'Jakarta Selatan',
-    joined: '28 Oktober 2024',
-  },
-  {
-    id: 'USR-05',
-    name: 'mahardika',
-    fullName: 'Mahardika Putra',
-    email: 'mahardika.petani@gmail.com',
+    name: 'dewi_lestari',
+    fullName: 'Dewi Lestari',
+    businessName: 'Kebun Lestari Organik',
+    email: 'dewiltzy@gmail.com',
+    phone: '081299887766',
+    fullAddress: 'Jl. Raya Lembang No. 5',
+    city: 'Bandung Barat',
+    district: 'Lembang',
+    subDistrict: 'Kayuambon',
+    postalCode: '40391',
     role: 'Petani',
-    location: 'Brebes, Jawa Tengah',
-    joined: '1 November 2024',
+    status: 'Tidak Aktif',
   },
 ];
 
 export default function AdminDashboardPage() {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [activeTab, setActiveTab] = useState('reports');
+  const [activeTab, setActiveTab] = useState(() =>
+    location.pathname.includes('/pengguna') ? 'users' : 'reports'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedReport, setSelectedReport] = useState(null);
+
+  useEffect(() => {
+    if (location.pathname.includes('/pengguna')) {
+      setActiveTab('users');
+    }
+  }, [location.pathname]);
 
   const [reports, setReports] = useState(() => {
     try {
@@ -102,6 +124,15 @@ export default function AdminDashboardPage() {
       return saved ? JSON.parse(saved) : DEFAULT_REPORTS;
     } catch {
       return DEFAULT_REPORTS;
+    }
+  });
+
+  const [users] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pehtani_admin_users');
+      return saved ? JSON.parse(saved) : DEFAULT_USERS;
+    } catch {
+      return DEFAULT_USERS;
     }
   });
 
@@ -130,16 +161,16 @@ export default function AdminDashboardPage() {
 
   const filteredUsers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return DEFAULT_USERS;
-    return DEFAULT_USERS.filter(
+    if (!q) return users;
+    return users.filter(
       (u) =>
-        u.name.toLowerCase().includes(q) ||
-        u.fullName.toLowerCase().includes(q) ||
-        u.email.toLowerCase().includes(q) ||
-        u.role.toLowerCase().includes(q) ||
-        u.location.toLowerCase().includes(q)
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.fullName || '').toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q) ||
+        (u.role || '').toLowerCase().includes(q) ||
+        (u.status || '').toLowerCase().includes(q)
     );
-  }, [searchQuery]);
+  }, [users, searchQuery]);
 
   const handleToggleStatus = (reportId) => {
     const updated = reports.map((item) => {
@@ -321,7 +352,11 @@ export default function AdminDashboardPage() {
                         <article
                           key={report.id}
                           className="admin-report-card"
-                          onClick={() => setSelectedReport(report)}
+                          onClick={() =>
+                            navigate(`/admin/pelaporan/${report.id}`, {
+                              state: { report },
+                            })
+                          }
                         >
                           <div className="report-date">{report.date}</div>
                           <h2 className="report-title">{report.title}</h2>
@@ -350,27 +385,53 @@ export default function AdminDashboardPage() {
                   Tidak ada pengguna yang sesuai dengan pencarian.
                 </div>
               ) : (
-                <div className="admin-users-grid">
-                  {filteredUsers.map((usr) => (
-                    <article key={usr.id} className="admin-user-card">
-                      <div className="user-card-top">
-                        <div>
-                          <div className="user-card-date">Bergabung: {usr.joined}</div>
-                          <h2 className="user-card-name">{usr.fullName}</h2>
-                          <div className="user-card-handle">@{usr.name}</div>
-                        </div>
-                        <span
-                          className={`user-role-pill ${usr.role === 'Petani' ? 'role-farmer' : 'role-buyer'}`}
-                        >
-                          {usr.role}
-                        </span>
-                      </div>
-                      <div className="user-card-meta">
-                        <div>{usr.email}</div>
-                        <div>{usr.location}</div>
-                      </div>
-                    </article>
-                  ))}
+                <div className="admin-users-table-wrap">
+                  <table className="admin-users-table">
+                    <thead>
+                      <tr>
+                        <th>Nama Pengguna</th>
+                        <th>Nama Lengkap</th>
+                        <th>Email</th>
+                        <th>Jenis Pengguna</th>
+                        <th>Status Pengguna</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredUsers.map((usr) => {
+                        const isFarmer = usr.role === 'Petani';
+                        const isActive = usr.status !== 'Tidak Aktif';
+                        return (
+                          <tr
+                            key={usr.id}
+                            className="admin-user-row"
+                            onClick={() =>
+                              navigate(`/admin/pengguna/${usr.id}`, {
+                                state: { user: usr },
+                              })
+                            }
+                          >
+                            <td>{usr.name}</td>
+                            <td>{usr.fullName}</td>
+                            <td>{usr.email}</td>
+                            <td>
+                              <span
+                                className={`table-pill ${isFarmer ? 'pill-petani' : 'pill-pembeli'}`}
+                              >
+                                {usr.role}
+                              </span>
+                            </td>
+                            <td>
+                              <span
+                                className={`table-pill ${isActive ? 'pill-aktif' : 'pill-nonaktif'}`}
+                              >
+                                {isActive ? 'Aktif' : 'Tidak Aktif'}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </section>
