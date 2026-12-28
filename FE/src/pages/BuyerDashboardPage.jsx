@@ -17,7 +17,7 @@ const DEFAULT_ORDERS = [
     totalPrice: 'Rp24.000',
     status: 'Dalam Pengiriman',
     address: 'Jl. Merdeka No. 12, Bandung',
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=200&q=80',
+    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80',
   },
 ];
 
@@ -30,14 +30,16 @@ export default function BuyerDashboardPage() {
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
   const [activeSearch, setActiveSearch] = useState(() => searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get('kategori') || null);
-  const [showAllMarket, setShowAllMarket] = useState(() => location.pathname === '/pasar');
+  const [showAllMarket, setShowAllMarket] = useState(
+    () => location.pathname === '/pasar' || location.pathname === '/pencarian'
+  );
 
   // Modals & menus
   const [showOrdersModal, setShowOrdersModal] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState(null);
 
-  // Sinkronkan state ketika URL berubah (misal dari /pasar atau /pembeli?search=...)
+  // Sinkronkan state ketika URL berubah (misal dari /pasar, /pencarian, atau /pembeli?search=...)
   useEffect(() => {
     const q = searchParams.get('search') || '';
     const cat = searchParams.get('kategori') || null;
@@ -45,7 +47,9 @@ export default function BuyerDashboardPage() {
     setSearchQuery(q);
     setActiveSearch(q);
     setSelectedCategory(cat);
-    setShowAllMarket(location.pathname === '/pasar' && !q && !cat);
+    setShowAllMarket(
+      (location.pathname === '/pasar' || location.pathname === '/pencarian') && !q && !cat
+    );
     if (openOrders) {
       setShowOrdersModal(true);
     }
@@ -97,9 +101,14 @@ export default function BuyerDashboardPage() {
     setActiveSearch(trimmed);
     if (trimmed) {
       setShowAllMarket(false);
-      setSearchParams(selectedCategory ? { search: trimmed, kategori: selectedCategory } : { search: trimmed });
+      const nextParams = new URLSearchParams();
+      nextParams.set('search', trimmed);
+      if (selectedCategory) nextParams.set('kategori', selectedCategory);
+      navigate(`/pencarian?${nextParams.toString()}`);
+    } else if (selectedCategory) {
+      navigate(`/pencarian?kategori=${encodeURIComponent(selectedCategory)}`);
     } else {
-      setSearchParams(selectedCategory ? { kategori: selectedCategory } : {});
+      navigate('/pasar');
     }
   };
 
@@ -107,10 +116,15 @@ export default function BuyerDashboardPage() {
     setShowAllMarket(false);
     const nextCat = selectedCategory === cat ? null : cat;
     setSelectedCategory(nextCat);
-    const nextParams = {};
-    if (activeSearch) nextParams.search = activeSearch;
-    if (nextCat) nextParams.kategori = nextCat;
-    setSearchParams(nextParams);
+    const nextParams = new URLSearchParams();
+    if (activeSearch) nextParams.set('search', activeSearch);
+    if (nextCat) nextParams.set('kategori', nextCat);
+    const qs = nextParams.toString();
+    if (qs) {
+      navigate(`/pencarian?${qs}`);
+    } else {
+      navigate('/pembeli');
+    }
   };
 
   const handleOpenMarket = (e) => {
@@ -119,7 +133,7 @@ export default function BuyerDashboardPage() {
     setSearchQuery('');
     setSelectedCategory(null);
     setShowAllMarket(true);
-    setSearchParams({});
+    navigate('/pasar');
   };
 
   const clearSearch = () => {
@@ -127,7 +141,7 @@ export default function BuyerDashboardPage() {
     setActiveSearch('');
     setSelectedCategory(null);
     setShowAllMarket(false);
-    if (location.pathname === '/pasar') {
+    if (location.pathname === '/pasar' || location.pathname === '/pencarian') {
       navigate('/pembeli');
     } else {
       setSearchParams({});
@@ -186,7 +200,7 @@ export default function BuyerDashboardPage() {
           <form className="buyer-search-bar" onSubmit={handleSearchSubmit}>
             <input
               type="text"
-              placeholder="Tomat Segar"
+              placeholder="pencarian..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="buyer-search-input"
@@ -221,6 +235,16 @@ export default function BuyerDashboardPage() {
                   <strong>{userName}</strong>
                   <span>Akun Pembeli</span>
                 </div>
+                <button
+                  type="button"
+                  className="profile-dropdown-item"
+                  onClick={() => {
+                    setShowProfileMenu(false);
+                    navigate('/profil');
+                  }}
+                >
+                  Profil Saya
+                </button>
                 <button
                   type="button"
                   className="profile-dropdown-item"
@@ -266,7 +290,7 @@ export default function BuyerDashboardPage() {
               </Link>
               <a
                 href="#pasar"
-                className={`buyer-nav-link ${isSearching ? 'active' : ''}`}
+                className={`buyer-nav-link ${showAllMarket || selectedCategory ? 'active' : ''}`}
                 onClick={handleOpenMarket}
               >
                 Pasar
@@ -274,7 +298,7 @@ export default function BuyerDashboardPage() {
               <Link to="/tentang" className="buyer-nav-link">
                 Tentang
               </Link>
-              <Link to="/bantuan" className="buyer-nav-link">
+              <Link to="/pelaporan" className="buyer-nav-link">
                 Pelaporan
               </Link>
             </nav>
@@ -302,14 +326,18 @@ export default function BuyerDashboardPage() {
                 <div className="search-header-row">
                   <h1 className="search-title">
                     {activeSearch
-                      ? 'Pencarian Ditemukan'
+                      ? filteredProducts.length > 0
+                        ? 'Pencarian Ditemukan'
+                        : 'Pencarian Tidak Ditemukan'
                       : selectedCategory
                         ? `Kategori: ${selectedCategory}`
                         : 'Pasar Hasil Pertanian'}
                   </h1>
-                  <button type="button" className="btn-reset-search" onClick={clearSearch}>
-                    &times; Kembali ke Beranda
-                  </button>
+                  {(selectedCategory || showAllMarket) && !activeSearch && (
+                    <button type="button" className="btn-reset-search" onClick={clearSearch}>
+                      &times; Kembali ke Beranda
+                    </button>
+                  )}
                 </div>
 
                 {filteredProducts.length === 0 ? (
@@ -375,7 +403,7 @@ export default function BuyerDashboardPage() {
                       className="btn-pesan"
                       onClick={() => handleSelectCategory('Buah-Buahan')}
                     >
-                      Pesan
+                      Pasar
                     </button>
                   </div>
                 </div>
@@ -387,20 +415,14 @@ export default function BuyerDashboardPage() {
                   <span className="step-num">1</span>
                   <span className="step-label">Temukan Produk</span>
                 </div>
-                <div className="step-connector"></div>
-
                 <div className="step-node">
                   <span className="step-num">2</span>
                   <span className="step-label">Lihat Detail Produk</span>
                 </div>
-                <div className="step-connector"></div>
-
                 <div className="step-node">
                   <span className="step-num">3</span>
                   <span className="step-label">Pesan Produk</span>
                 </div>
-                <div className="step-connector"></div>
-
                 <div className="step-node">
                   <span className="step-num">4</span>
                   <span className="step-label">Lakukan Pembayaran</span>
@@ -521,7 +543,23 @@ export default function BuyerDashboardPage() {
                 <p className="empty-orders-text">Belum ada pesanan. Yuk pilih produk segar terlebih dahulu!</p>
               ) : (
                 buyerOrders.map((ord) => (
-                  <div key={ord.id} className="order-item">
+                  <div
+                    key={ord.id}
+                    className="order-item"
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => {
+                      setShowOrdersModal(false);
+                      navigate(`/pesanan/${ord.id}`, { state: { order: ord } });
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setShowOrdersModal(false);
+                        navigate(`/pesanan/${ord.id}`, { state: { order: ord } });
+                      }
+                    }}
+                  >
                     <img src={ord.img} alt={ord.productName} className="order-img" />
                     <div className="order-info">
                       <h4>{ord.productName} ({ord.quantityKg} Kg)</h4>
@@ -540,7 +578,7 @@ export default function BuyerDashboardPage() {
       {/* ─── Footer ─── */}
       <footer className="buyer-footer">
         <div className="container buyer-footer-inner">
-          <span className="footer-copy">@2024, PEHTANI, Ramayuda Mahardika</span>
+          <span className="footer-copy">@2024, PEHTANI</span>
           <div className="footer-links">
             <Link to="/kebijakan-privasi">Kebijakan Privasi</Link>
             <Link to="/syarat-ketentuan">Syarat dan Ketentuan</Link>
