@@ -25,6 +25,13 @@ import ProductDetailPage from './pages/ProductDetailPage';
 import CheckoutPage from './pages/CheckoutPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import FarmerOrderDetailPage from './pages/FarmerOrderDetailPage';
+import BuyerOrderDetailPage from './pages/BuyerOrderDetailPage';
+import AddProductPage from './pages/AddProductPage';
+import EditProductPage from './pages/EditProductPage';
+import AdminReportDetailPage from './pages/AdminReportDetailPage';
+import ProfilePage from './pages/ProfilePage';
+import BuyerReportsPage from './pages/BuyerReportsPage';
+import BuyerReportDetailPage from './pages/BuyerReportDetailPage';
 
 // ─── Halaman Utama Landing Page ────────────────────────────────────────────
 function HomePage() {
@@ -54,10 +61,22 @@ export default function App() {
         <Route path="/beranda-petani" element={<FarmerDashboardPage />} />
         <Route path="/petani/pesanan" element={<FarmerOrderDetailPage />} />
         <Route path="/petani/pesanan/:id" element={<FarmerOrderDetailPage />} />
+        <Route path="/petani/tambah-produk" element={<AddProductPage />} />
+        <Route path="/petani/tambah-panen" element={<AddProductPage />} />
+        <Route path="/petani/produk/:id/edit" element={<EditProductPage />} />
+        <Route path="/petani/edit-produk" element={<EditProductPage />} />
+        <Route path="/petani/profil" element={<ProfilePage mode="farmer" />} />
 
         {/* Fitur Pasar & Beranda Pembeli (Role Pembeli) */}
         <Route path="/pembeli" element={<BuyerDashboardPage />} />
         <Route path="/pasar" element={<BuyerDashboardPage />} />
+        <Route path="/pencarian" element={<BuyerDashboardPage />} />
+        <Route path="/pesanan" element={<BuyerOrderDetailPage />} />
+        <Route path="/pesanan/:id" element={<BuyerOrderDetailPage />} />
+        <Route path="/profil" element={<ProfilePage mode="buyer" />} />
+        <Route path="/pembeli/profil" element={<ProfilePage mode="buyer" />} />
+        <Route path="/pelaporan" element={<BuyerReportsPage />} />
+        <Route path="/pelaporan/:id" element={<BuyerReportDetailPage />} />
 
         {/* Halaman Detail Produk */}
         <Route path="/produk/:id" element={<ProductDetailPage />} />
@@ -99,6 +118,9 @@ export default function App() {
         {/* Halaman Admin (Daftar Pelaporan & Daftar Pengguna) */}
         <Route path="/admin" element={<AdminDashboardPage />} />
         <Route path="/admin/pelaporan" element={<AdminDashboardPage />} />
+        <Route path="/admin/pelaporan/:id" element={<AdminReportDetailPage />} />
+        <Route path="/admin/pengguna" element={<AdminDashboardPage />} />
+        <Route path="/admin/pengguna/:id" element={<ProfilePage mode="admin-user" />} />
       </Routes>
     </BrowserRouter>
   );
