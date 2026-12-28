@@ -1,4 +1,5 @@
 import React from 'react';
+import tentangImg from '../tentang.jpg';
 import './AboutPage.css';
 
    export default function AboutPage() {
@@ -58,14 +59,16 @@ import './AboutPage.css';
               />
             </div>
             <div className="collage-right">
+              {/* Gambar kanan atas (sebelumnya laut) → diganti foto petani panen padi */}
               <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
-                alt="Lahan pertanian dan rumah di bukit hijau"
+                src={tentangImg}
+                alt="Petani memanen padi di sawah"
                 className="img-top"
               />
+              {/* Gambar kanan bawah (padi) → ganti src di bawah jika ingin input file foto sendiri */}
               <img
                 src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80"
-                alt="Ladang tanaman jagung di waktu senja"
+                alt="Hamparan sawah dan tanaman pertanian di waktu senja"
                 className="img-bottom"
               />
             </div>
