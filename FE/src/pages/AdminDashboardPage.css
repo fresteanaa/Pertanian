@@ -281,7 +281,78 @@
   padding: 6px 26px;
 }
 
-/* ─── Users Grid (Daftar Pengguna Tab) ─── */
+/* ─── Users Table (Daftar Pengguna Tab) ─── */
+.admin-users-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-users-table thead th {
+  text-align: center;
+  color: #008468;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 14px 18px 14px;
+  white-space: nowrap;
+}
+
+.admin-users-table tbody tr {
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.admin-users-table tbody tr:nth-child(odd) {
+  background-color: #ececec;
+}
+
+.admin-users-table tbody tr:hover {
+  background-color: #e2f5f0;
+}
+
+.admin-users-table tbody td {
+  text-align: center;
+  padding: 9px 14px;
+  color: #111827;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.table-pill.pill-pembeli {
+  background-color: #f26f43;
+}
+
+.table-pill.pill-petani {
+  background-color: #008468;
+}
+
+.table-pill.pill-aktif {
+  background-color: #2f70d6;
+}
+
+.table-pill.pill-nonaktif {
+  background-color: #e11d2a;
+}
+
+/* ─── Users Grid (legacy) ─── */
 .admin-users-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
