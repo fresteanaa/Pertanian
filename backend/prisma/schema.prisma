@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  PEMBELI
+  PETANI
+  ADMIN
+}
+
+enum UserStatus {
+  AKTIF
+  TIDAK_AKTIF
+}
+
+enum OrderStatus {
+  MENUNGGU_KONFIRMASI
+  DIKONFIRMASI
+  DALAM_PENGIRIMAN
+  SELESAI
+  DIBATALKAN
+}
+
+enum ReportStatus {
+  MENUNGGU_TINDAK_LANJUT
+  SELESAI
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  username     String     @unique
+  fullName     String
+  businessName String?
+  email        String     @unique
+  passwordHash String
+  phone        String?
+  role         UserRole   @default(PEMBELI)
+  status       UserStatus @default(AKTIF)
+  fullAddress  String?
+  city         String?
+  district     String?
+  subDistrict  String?
+  postalCode   String?
+  photoUrl     String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  products     Product[]  @relation("FarmerProducts")
+  reviews      Review[]
+  buyerOrders  Order[]    @relation("BuyerOrders")
+  farmerOrders Order[]    @relation("FarmerOrders")
+  reports      Report[]   @relation("UserReports")
+}
+
+model OtpVerification {
+  id        Int      @id @default(autoincrement())
+  target    String
+  code      String
+  verified  Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  farmerId    Int
+  name        String
+  category    String
+  price       Int
+  unit        String   @default("Kg")
+  stock       Int      @default(0)
+  sold        Int      @default(0)
+  location    String
+  address     String?
+  city        String?
+  district    String?
+  summary     String?
+  description String?
+  infoPenting String?
+  imgUrl      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  farmer  User     @relation("FarmerProducts", fields: [farmerId], references: [id], onDelete: Cascade)
+  reviews Review[]
+  orders  Order[]
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  userId    Int
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  orderCode       String      @unique
+  buyerId         Int
+  farmerId        Int
+  productId       Int
+  quantityKg      Int
+  unitPrice       Int
+  productSubtotal Int
+  shippingFee     Int         @default(1000)
+  handlingFee     Int         @default(2500)
+  totalPayment    Int
+  status          OrderStatus @default(MENUNGGU_KONFIRMASI)
+
+  // Informasi Pengiriman
+  recipientName  String
+  phone          String
+  fullAddress    String
+  city           String
+  district       String?
+  subDistrict    String?
+  postalCode     String
+  farmerNote     String?
+  courierNote    String?
+  trackingNumber String?
+
+  // Informasi Pembayaran
+  paymentMethod String? @default("Transfer Bank")
+  paymentNumber String?
+  accountNumber String?
+  bankName      String?
+  accountHolder String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  buyer   User    @relation("BuyerOrders", fields: [buyerId], references: [id])
+  farmer  User    @relation("FarmerOrders", fields: [farmerId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Report {
+  id             Int          @id @default(autoincrement())
+  reportCode     String       @unique
+  reporterId     Int
+  title          String
+  description    String
+  status         ReportStatus @default(MENUNGGU_TINDAK_LANJUT)
+  response       String?
+  note           String?
+  evidenceImages String[]     @default([])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  reporter User @relation("UserReports", fields: [reporterId], references: [id], onDelete: Cascade)
+}
