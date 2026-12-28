@@ -12,7 +12,7 @@ const DEFAULT_HARVESTS = [
     price: 'Rp12.000 / Kg',
     location: 'Lembang, Jawa Barat',
     stock: '50 Kg',
-    img: 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?auto=format&fit=crop&w=500&q=80',
+    img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80',
   },
   {
     id: 2,
@@ -254,7 +254,15 @@ export default function FarmerDashboardPage() {
           </div>
 
           {/* User Profile */}
-          <div className="farmer-profile-chip" onClick={handleLogout} title="Klik untuk keluar akun" style={{ cursor: 'pointer' }}>
+          <div
+            className="farmer-profile-chip"
+            onClick={() => navigate('/petani/profil')}
+            title="Lihat Profil Petani"
+            style={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && navigate('/petani/profil')}
+          >
             <span className="farmer-username">{farmerName}</span>
             <div className="farmer-avatar-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -304,7 +312,7 @@ export default function FarmerDashboardPage() {
               <button
                 type="button"
                 className="btn-tambah-panen"
-                onClick={openAddModal}
+                onClick={() => navigate('/petani/tambah-produk')}
               >
                 Tambah Hasil Panen
               </button>
@@ -329,7 +337,9 @@ export default function FarmerDashboardPage() {
                       <button
                         type="button"
                         className="btn-harvest-edit"
-                        onClick={() => openEditModal(crop)}
+                        onClick={() =>
+                          navigate(`/petani/produk/${crop.id}/edit`, { state: { crop } })
+                        }
                       >
                         Edit
                       </button>
